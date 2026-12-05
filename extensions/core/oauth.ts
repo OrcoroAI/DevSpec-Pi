@@ -32,7 +32,7 @@ export const SIGN_IN_SCOPE = "devspec offline_access";
  * instance signs in exactly like staging does.
  */
 export const PI_CLIENT_IDS: Readonly<Record<string, string>> = Object.freeze({
-	"https://clerk.orcoro.ai": "0WORfT6JYchcBDDq",
+	"https://clerk.orcoro.ai": "658qHcHXo8nyXJve",
 	"https://fair-whippet-9381.clerk.accounts.dev": "LP5NuANlDkjBZ0B9",
 });
 

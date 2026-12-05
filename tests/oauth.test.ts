@@ -94,7 +94,7 @@ test("discovery refuses metadata for a different address, and a server without s
 });
 
 test("each DevSpec sign-in server has Pi's own app, and an unknown one is refused", () => {
-	assert.equal(clientIdFor("https://clerk.orcoro.ai"), "0WORfT6JYchcBDDq");
+	assert.equal(clientIdFor("https://clerk.orcoro.ai"), "658qHcHXo8nyXJve");
 	assert.equal(clientIdFor("https://fair-whippet-9381.clerk.accounts.dev"), "LP5NuANlDkjBZ0B9");
 	assert.throws(() => clientIdFor("https://attacker.test"), /does not know how to sign in/);
 });
