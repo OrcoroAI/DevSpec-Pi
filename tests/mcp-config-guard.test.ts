@@ -4,7 +4,7 @@ import { mkdtempSync, writeFileSync, readFileSync, rmSync, readdirSync, symlinkS
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { migrateLegacyOverlay, disableNativeDuplicates, readConfig, saveConfig, configPaths, disableAdapterDuplicates, disableEffectiveNativeDuplicates } from "../extensions/core/mcp-config-guard.ts";
-const endpoint="https://api.devspec.ai/api/mcp";
+const endpoint="https://api.orcoro.ai/api/mcp";
 function fixture(t: TestContext) {
   const dir=mkdtempSync(join(tmpdir(),"pi1-mcp-config-"));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));

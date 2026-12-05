@@ -22,7 +22,7 @@ const arg = name => process.argv[process.argv.indexOf(name) + 1];
 const session = process.argv.includes("--session") ? arg("--session") : null;
 assert(session && /^[a-f0-9-]{36}$/.test(session), "Pass an explicit room UUID");
 const endpoint = await resolveEndpoint();
-assert(new URL(endpoint).hostname === "api.devspecstaging.com", "This qualification is staging-only");
+assert(new URL(endpoint).hostname === "api.orcorostaging.com", "This qualification is staging-only");
 const auth = await resolveToken(); assert(auth, "Log in first");
 const cwd = process.cwd();
 const root = mkdtempSync(join(tmpdir(), "pi-live-events-"));

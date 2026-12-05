@@ -16,7 +16,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const temp = process.env.HANDOFF_PROBE_ROOT, room = process.env.HANDOFF_LIVE_SESSION, provider = process.env.PI_BACKGROUND_EXTENSION;
 assert(temp && isAbsolute(temp) && room && /^[a-f0-9-]{36}$/i.test(room), 'Explicit disposable room and absolute artifact directory required');
 assert(provider && isAbsolute(provider) && existsSync(provider), 'Installed public background provider required');
-const endpoint = await resolveEndpoint(); assert.equal(new URL(endpoint).origin, 'https://app.devspecstaging.com', 'Never run on production');
+const endpoint = await resolveEndpoint(); assert.equal(new URL(endpoint).origin, 'https://app.orcorostaging.com', 'Never run on production');
 const auth = await resolveToken(); assert(auth, 'Host must already be authenticated');
 const preempt = process.env.HANDOFF_LIVE_PREEMPT !== 'off';
 const runtimePath = resolve(root, 'extensions/devspec-remote.ts');

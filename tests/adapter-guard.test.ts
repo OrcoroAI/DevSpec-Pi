@@ -15,7 +15,7 @@ const { SUPPRESSION_NOTICE, SUPPRESSION_AGENT_GUIDANCE, resetAdapterGuardState }
 type Handler = (event: unknown, ctx: ExtensionContext) => Promise<unknown>;
 type ContextMessage = { message: { customType: string; content: string; display: boolean } };
 const config = JSON.stringify({ mcpServers: {
-  devspec: { url: "https://api.devspec.ai/api/mcp", headers: { Authorization: "Bearer fixture-only" } },
+  devspec: { url: "https://api.orcoro.ai/api/mcp", headers: { Authorization: "Bearer fixture-only" } },
   supabase: { url: "https://mcp.supabase.com/mcp" },
 } });
 async function harness(native?: string, mode = "tui", trusted = true) {

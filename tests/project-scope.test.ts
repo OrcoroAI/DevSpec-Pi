@@ -373,7 +373,7 @@ test("a repo checkout with no pin yields a remote but no pin", async () => {
 	// greenfield folder is the mirror image. The client sends whichever exist.
 	clearGitRemoteCache();
 	clearProjectPinCache();
-	assert.match(await resolveGitRemote(process.cwd()) ?? "", /github\.com[:/]DevSpecAI\/DevSpec-Pi(?:\.git)?$/);
+	assert.match(await resolveGitRemote(process.cwd()) ?? "", /github\.com[:/]OrcoroAI\/DevSpec-Pi(?:\.git)?$/);
 	assert.equal(await resolveProjectPin(process.cwd()), null);
 });
 

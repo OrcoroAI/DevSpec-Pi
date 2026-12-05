@@ -2,7 +2,7 @@
   "name": "@devspecai/pi-plugin",
   "version": "0.15.22",
   "description": "DevSpec for Pi — shared team memory, live remote control from phone or web, and task provenance for the Pi coding agent.",
-  "homepage": "https://devspec.ai",
+  "homepage": "https://orcoro.ai",
   "type": "module",
   "license": "MIT",
   "keywords": [
@@ -17,10 +17,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DevSpecAI/DevSpec-Pi.git"
+    "url": "git+https://github.com/OrcoroAI/DevSpec-Pi.git"
   },
   "pi": {
-    "image": "https://devspec.ai/logo-icon.png",
+    "image": "https://orcoro.ai/logo-icon.png",
     "extensions": [
       "./extensions"
     ],

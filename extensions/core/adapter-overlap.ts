@@ -92,12 +92,12 @@ export function recordAdapterGuard(next: Partial<AdapterGuardState>): AdapterGua
 }
 
 /**
- * Apex domains DevSpec deploys under: production (`api.devspec.ai`) and
- * staging (`api.devspecstaging.com`). Matching the apex and any subdomain also
+ * Apex domains DevSpec deploys under: production (`api.orcoro.ai`) and
+ * staging (`api.orcorostaging.com`). Matching the apex and any subdomain also
  * keeps recognising the retiring `staging.devspec.ai`, which a checkout's
  * `.mcp.json` may still name — that entry is exactly what this guard disables.
  */
-const DEVSPEC_APEX_DOMAINS: readonly string[] = ["devspec.ai", "devspecstaging.com"];
+const DEVSPEC_APEX_DOMAINS: readonly string[] = ["orcoro.ai", "orcorostaging.com", "devspec.ai", "devspecstaging.com"];
 
 /** Hostname is DevSpec's own MCP (prod, staging, or any deploy under either apex). */
 export function isDevspecMcpHost(hostname: string): boolean {

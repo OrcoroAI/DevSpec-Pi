@@ -17,18 +17,18 @@ import { join } from "node:path";
  */
 
 /** Prod MCP endpoint (stateless Streamable HTTP, POST-only, bearer auth). */
-export const DEFAULT_MCP_URL = "https://api.devspec.ai/api/mcp";
+export const DEFAULT_MCP_URL = "https://api.orcoro.ai/api/mcp";
 
 /** Staging MCP endpoint — active development happens here (dev Clerk/Supabase). */
-export const STAGING_MCP_URL = "https://api.devspecstaging.com/api/mcp";
+export const STAGING_MCP_URL = "https://api.orcorostaging.com/api/mcp";
 
 /**
  * The Agent setup page (`/settings/agents`): where users create, reveal and
  * revoke their account-wide access token in the DevSpec web app (app host, not
  * the API). Customer copy links to it by URL rather than naming a menu path.
  */
-export const AGENTS_SETTINGS_URL = "https://app.devspec.ai/settings/agents";
-export const STAGING_AGENTS_SETTINGS_URL = "https://app.devspecstaging.com/settings/agents";
+export const AGENTS_SETTINGS_URL = "https://app.orcoro.ai/settings/agents";
+export const STAGING_AGENTS_SETTINGS_URL = "https://app.orcorostaging.com/settings/agents";
 
 /** Env var that always wins over the on-disk token store (CI / cloud workers). */
 export const TOKEN_ENV_VAR = "DEVSPEC_MCP_TOKEN";
@@ -68,8 +68,8 @@ export function agentsSettingsUrl(): string {
  * serves the app and the API from one origin.
  */
 export function signInCodePageUrl(endpoint: string): string {
-	if (endpoint === DEFAULT_MCP_URL) return "https://app.devspec.ai/oauth-code";
-	if (endpoint === STAGING_MCP_URL) return "https://app.devspecstaging.com/oauth-code";
+	if (endpoint === DEFAULT_MCP_URL) return "https://app.orcoro.ai/oauth-code";
+	if (endpoint === STAGING_MCP_URL) return "https://app.orcorostaging.com/oauth-code";
 	return `${new URL(endpoint).origin}/oauth-code`;
 }
 

@@ -137,8 +137,8 @@ test("seen keys come from this branch's recall messages, newest first, and stop 
 });
 
 test("the endpoint sits beside the MCP endpoint, without its query", () => {
-	assert.equal(turnRecallUrl("https://api.devspecstaging.com/api/mcp?model_tools=a,b"), "https://api.devspecstaging.com/api/mcp/turn-recall");
-	assert.equal(turnRecallUrl("https://api.devspec.ai/api/mcp/"), "https://api.devspec.ai/api/mcp/turn-recall");
+	assert.equal(turnRecallUrl("https://api.orcorostaging.com/api/mcp?model_tools=a,b"), "https://api.orcorostaging.com/api/mcp/turn-recall");
+	assert.equal(turnRecallUrl("https://api.orcoro.ai/api/mcp/"), "https://api.orcoro.ai/api/mcp/turn-recall");
 });
 
 test("DevSpec's block is taken verbatim, whatever lanes it carries; an empty block is nothing", () => {

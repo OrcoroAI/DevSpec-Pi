@@ -17,24 +17,24 @@ const {
 } = await import("../extensions/core/config.ts");
 
 test("the baked-in constants sit on the api and app hosts, not the marketing apex", () => {
-	assert.equal(DEFAULT_MCP_URL, "https://api.devspec.ai/api/mcp");
-	assert.equal(STAGING_MCP_URL, "https://api.devspecstaging.com/api/mcp");
-	assert.equal(AGENTS_SETTINGS_URL, "https://app.devspec.ai/settings/agents");
-	assert.equal(STAGING_AGENTS_SETTINGS_URL, "https://app.devspecstaging.com/settings/agents");
+	assert.equal(DEFAULT_MCP_URL, "https://api.orcoro.ai/api/mcp");
+	assert.equal(STAGING_MCP_URL, "https://api.orcorostaging.com/api/mcp");
+	assert.equal(AGENTS_SETTINGS_URL, "https://app.orcoro.ai/settings/agents");
+	assert.equal(STAGING_AGENTS_SETTINGS_URL, "https://app.orcorostaging.com/settings/agents");
 	assert.equal(URL_ENV_VAR, "DEVSPEC_MCP_URL");
 	assert.equal(ENV_ENV_VAR, "DEVSPEC_ENV");
 });
 
 test("mcpUrl defaults to the production API host with nothing set", () => {
-	assert.equal(mcpUrl(), "https://api.devspec.ai/api/mcp");
-	assert.equal(agentsSettingsUrl(), "https://app.devspec.ai/settings/agents");
+	assert.equal(mcpUrl(), "https://api.orcoro.ai/api/mcp");
+	assert.equal(agentsSettingsUrl(), "https://app.orcoro.ai/settings/agents");
 });
 
 test("DEVSPEC_ENV=staging selects the staging API host and its Agent setup page", () => {
 	process.env.DEVSPEC_ENV = "staging";
 	try {
-		assert.equal(mcpUrl(), "https://api.devspecstaging.com/api/mcp");
-		assert.equal(agentsSettingsUrl(), "https://app.devspecstaging.com/settings/agents");
+		assert.equal(mcpUrl(), "https://api.orcorostaging.com/api/mcp");
+		assert.equal(agentsSettingsUrl(), "https://app.orcorostaging.com/settings/agents");
 	} finally {
 		delete process.env.DEVSPEC_ENV;
 	}

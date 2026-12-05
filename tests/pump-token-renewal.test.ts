@@ -236,9 +236,9 @@ beforeEach(async () => {
 			issuedAt: Date.now(),
 			expiresAt: Date.now() + 24 * HOUR,
 		},
-		issuer: "https://apt-hare-75.clerk.accounts.dev",
+		issuer: "https://fair-whippet-9381.clerk.accounts.dev",
 		tokenEndpoint: srv.tokenEndpoint,
-		clientId: "bWlWy3fvhxrNU2LT",
+		clientId: "LP5NuANlDkjBZ0B9",
 		resource: srv.mcpUrl,
 		signedInAs: "Ali Price",
 	});

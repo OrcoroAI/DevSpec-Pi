@@ -32,8 +32,8 @@ export const SIGN_IN_SCOPE = "devspec offline_access";
  * instance signs in exactly like staging does.
  */
 export const PI_CLIENT_IDS: Readonly<Record<string, string>> = Object.freeze({
-	"https://clerk.devspec.ai": "0WORfT6JYchcBDDq",
-	"https://apt-hare-75.clerk.accounts.dev": "bWlWy3fvhxrNU2LT",
+	"https://clerk.orcoro.ai": "0WORfT6JYchcBDDq",
+	"https://fair-whippet-9381.clerk.accounts.dev": "LP5NuANlDkjBZ0B9",
 });
 
 /**
@@ -272,10 +272,10 @@ function logoUrlForResource(resource: string): string {
 	} catch {
 		// fall through to default production icon
 	}
-	return "https://app.devspec.ai/logo-icon.png";
+	return "https://app.orcoro.ai/logo-icon.png";
 }
 
-function page(title: string, body: string, logoUrl = "https://app.devspec.ai/logo-icon.png"): string {
+function page(title: string, body: string, logoUrl = "https://app.orcoro.ai/logo-icon.png"): string {
 	const safeTitle = escapeHtml(title);
 	const safeBody = escapeHtml(body);
 	const safeLogo = escapeHtml(logoUrl);

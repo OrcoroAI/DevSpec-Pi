@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory(prefix='devspec-mcp-guidance-') as directory:
     project = temp / 'project'
     project.mkdir()
     shared = json.dumps({'mcpServers': {
-        'devspec': {'url': 'https://api.devspec.ai/api/mcp', 'headers': {'Authorization': 'Bearer fixture-only'}},
+        'devspec': {'url': 'https://api.orcoro.ai/api/mcp', 'headers': {'Authorization': 'Bearer fixture-only'}},
         'supabase': {'url': 'https://mcp.supabase.com/mcp'},
     }})
     (project / '.mcp.json').write_text(shared)

@@ -72,11 +72,11 @@ test("commit-message linkage never controls reporting and retries are server-ide
 
 test("a remote-backed report uses one server-verified request", async () => {
 	const { value, calls } = deps({
-		resolveGitRemote: async () => "git@github.com:DevSpecAI/DevSpec-Pi.git",
+		resolveGitRemote: async () => "git@github.com:OrcoroAI/DevSpec-Pi.git",
 		resolveProjectPin: async () => null,
 	});
 	assert.equal(await reportCapturedCommit(commit(), "/repo", attribution(OBSERVATION, {
-		repository: { remote: "git@github.com:DevSpecAI/DevSpec-Pi.git", pin: null },
+		repository: { remote: "git@github.com:OrcoroAI/DevSpec-Pi.git", pin: null },
 	}), value), "sent");
 	assert.equal(calls.length, 1);
 	assert.deepEqual(calls[0]?.args, {
@@ -84,7 +84,7 @@ test("a remote-backed report uses one server-verified request", async () => {
 		commit_sha: SHA,
 		branch: "main",
 		observation_id: OBSERVATION,
-		git_remote: "git@github.com:DevSpecAI/DevSpec-Pi.git",
+		git_remote: "git@github.com:OrcoroAI/DevSpec-Pi.git",
 	});
 });
 

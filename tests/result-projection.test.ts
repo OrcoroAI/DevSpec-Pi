@@ -1148,7 +1148,7 @@ test("real project summary shape preserves operational context, safe identity, a
 		repo_state_note: "No silent losses.",
 		stats: { sessions: 12, tasks: 47, indexed_files: 8421, member_count: 2 },
 		repos: [
-			{ id: "repo-1", full_name: "DevSpecAI/DevSpec-Pi", provider: "github", target_branch: "main", default_branch: "trunk" },
+			{ id: "repo-1", full_name: "OrcoroAI/DevSpec-Pi", provider: "github", target_branch: "main", default_branch: "trunk" },
 		],
 		database_targets: [{
 			name: "primary",
@@ -1779,7 +1779,7 @@ test("full exact decision, instruction, transcript, and schema reads are never c
 test("create_session and read-like writes preserve their complete load-bearing responses", () => {
 	const session = {
 		session_id: "session-123",
-		session_url: "https://app.devspec.ai/projects/project-1/sessions/session-123",
+		session_url: "https://app.orcoro.ai/projects/project-1/sessions/session-123",
 		title: "Colorful Possum · Pi",
 		session_type: "agent_remote_control",
 		project_custom_instructions: huge("PROJECT-PRINCIPLES", 7_000),

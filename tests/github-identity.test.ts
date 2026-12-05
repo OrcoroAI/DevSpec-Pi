@@ -9,7 +9,7 @@ import { test } from "node:test";
 import { githubIdentityNotice } from "../extensions/core/github-identity.ts";
 
 test("a link DevSpec says is needed is shown to the person; a linked account or no prompt shows nothing", () => {
-	const url = "https://devspecstaging.com/api/git/github/identity?returnTo=%2Fsettings%2Faccount";
+	const url = "https://orcorostaging.com/api/git/github/identity?returnTo=%2Fsettings%2Faccount";
 	const notice = githubIdentityNotice({ status: "link_required", url, message: "Ask the person to link their GitHub account" });
 	assert.ok(notice?.includes(url));
 	assert.match(notice!, /DevSpec keeps no access to your account/);

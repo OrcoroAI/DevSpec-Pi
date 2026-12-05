@@ -20,7 +20,7 @@ const provider = process.env.PI_BACKGROUND_EXTENSION;
 assert(temp && isAbsolute(temp) && room && /^[0-9a-f-]{36}$/i.test(room), "Explicit disposable room and absolute probe directory required");
 assert(provider && isAbsolute(provider) && existsSync(provider), "Installed public background provider required");
 const endpoint = await resolveEndpoint();
-assert.equal(new URL(endpoint).origin, "https://app.devspecstaging.com", "This check never runs against production");
+assert.equal(new URL(endpoint).origin, "https://app.orcorostaging.com", "This check never runs against production");
 const auth = await resolveToken();
 assert(auth, "Authenticate the host normally before testing");
 mkdirSync(temp, { recursive: true, mode: 0o700 });

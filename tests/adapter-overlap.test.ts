@@ -22,12 +22,12 @@ const {
 	SUPPRESSION_NOTICE,
 } = await import("../extensions/core/adapter-overlap.ts");
 
-const STAGING = "https://api.devspecstaging.com/api/mcp";
-const PROD = "https://api.devspec.ai/api/mcp";
+const STAGING = "https://api.orcorostaging.com/api/mcp";
+const PROD = "https://api.orcoro.ai/api/mcp";
 
 test("isDevspecMcpHost matches the prod and staging API hosts, not supabase", () => {
-	assert.equal(isDevspecMcpHost("api.devspec.ai"), true);
-	assert.equal(isDevspecMcpHost("api.devspecstaging.com"), true);
+	assert.equal(isDevspecMcpHost("api.orcoro.ai"), true);
+	assert.equal(isDevspecMcpHost("api.orcorostaging.com"), true);
 	assert.equal(isDevspecMcpHost("devspec.ai"), true);
 	assert.equal(isDevspecMcpHost("devspecstaging.com"), true);
 	// Retiring host: a checkout's .mcp.json may still name it, and that is the entry the guard disables.

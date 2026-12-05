@@ -138,9 +138,9 @@ beforeEach(async () => {
 	await saveLogin({
 		endpoint: srv.mcpUrl,
 		tokens: { accessToken: "oat_initial", refreshToken: "rt_initial", issuedAt: Date.now(), expiresAt: Date.now() + 24 * HOUR },
-		issuer: "https://apt-hare-75.clerk.accounts.dev",
+		issuer: "https://fair-whippet-9381.clerk.accounts.dev",
 		tokenEndpoint: `${srv.mcpUrl}/oauth/token`,
-		clientId: "bWlWy3fvhxrNU2LT",
+		clientId: "LP5NuANlDkjBZ0B9",
 		resource: srv.mcpUrl,
 		signedInAs: "Example Person",
 	});
