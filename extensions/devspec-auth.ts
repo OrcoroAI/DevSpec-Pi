@@ -1,11 +1,11 @@
 /**
- * DevSpec Pi — sign-in extension.
+ * Orcoro Pi — sign-in extension.
  *
  * Commands:
  *   /devspec.login [--code]  — sign in through the browser. `--code` (and any
  *                              SSH session) uses the copy-a-code page instead
  *                              of a local listener.
- *   /devspec.logout          — sign out of the current DevSpec server only
+ *   /devspec.logout          — sign out of the current Orcoro server only
  *   /devspec.status          — show which server, who, and where the credential
  *                              comes from
  *
@@ -44,7 +44,7 @@ let verifiedPrincipal: string | null = null;
 let verifyAttempted = false;
 let verifiedConnection = false;
 
-/** Where "DevSpec: offline?" is showing, so it can be cleared once DevSpec answers again. */
+/** Where "Orcoro: offline?" is showing, so it can be cleared once Orcoro answers again. */
 let offlineCtx: ExtensionContext | null = null;
 
 /** At most one browser sign-in waits at a time; a new /devspec.login replaces it. */
@@ -93,7 +93,7 @@ export function envTokenNotice(): string {
 }
 
 function signInEndedNotice(): string {
-	return `Your DevSpec sign-in has ended, for example because Pi was disconnected on ${agentsSettingsUrl()}. ` +
+	return `Your Orcoro sign-in has ended, for example because Pi was disconnected on ${agentsSettingsUrl()}. ` +
 		"Run /devspec.login to sign in again.";
 }
 
@@ -104,11 +104,11 @@ async function finishSignIn(
 	clientId: string,
 	tokens: TokenSet,
 ): Promise<void> {
-	// Confirm DevSpec accepts the new sign-in at the very server it was approved
+	// Confirm Orcoro accepts the new sign-in at the very server it was approved
 	// for before saving it, so a saved login is always one that worked.
 	const result = await verifyToken(tokens.accessToken, endpoint);
 	const { isError, text } = unwrapMcpResult(result);
-	if (isError) throw new Error(text || "DevSpec did not accept the sign-in.");
+	if (isError) throw new Error(text || "Orcoro did not accept the sign-in.");
 	const principal = principalFrom(result);
 	await saveLogin({
 		endpoint,
@@ -128,7 +128,7 @@ async function finishSignIn(
 	setStatus(ctx, undefined);
 	const extra = getAdapterGuardState().suppressed.length > 0 ? ` ${SUPPRESSION_NOTICE}` : "";
 	ctx.ui.notify(
-		`Signed in to DevSpec (${environmentLabel(endpoint)})${principal ? ` as ${principal}` : ""}. Restart Pi to finish connecting.${extra}`,
+		`Signed in to Orcoro (${environmentLabel(endpoint)})${principal ? ` as ${principal}` : ""}. Restart Pi to finish connecting.${extra}`,
 		"info",
 	);
 }
@@ -151,7 +151,7 @@ async function login(args: string, ctx: ExtensionContext): Promise<void> {
 		// Sign-in is browser approval only (04a1fe8f, 7e7f4091): a run with no terminal
 		// to show the approval link uses the sign-in made once from interactive Pi.
 		ctx.ui.notify(
-			"DevSpec sign-in happens in your browser from interactive Pi: run /devspec.login there (add --code where your browser cannot reach this machine). Pi runs on this computer then use that sign-in.",
+			"Orcoro sign-in happens in your browser from interactive Pi: run /devspec.login there (add --code where your browser cannot reach this machine). Pi runs on this computer then use that sign-in.",
 			"warning",
 		);
 		return;
@@ -166,7 +166,7 @@ async function login(args: string, ctx: ExtensionContext): Promise<void> {
 		discovery = await discoverSignIn(endpoint);
 		clientId = clientIdFor(discovery.issuer);
 	} catch (err) {
-		ctx.ui.notify(`DevSpec sign-in unavailable: ${failureText(err)}`, "error");
+		ctx.ui.notify(`Orcoro sign-in unavailable: ${failureText(err)}`, "error");
 		return;
 	}
 
@@ -175,18 +175,18 @@ async function login(args: string, ctx: ExtensionContext): Promise<void> {
 		const flow = startCopyCodeSignIn({ discovery, clientId, codePageUrl: signInCodePageUrl(endpoint) });
 		if (browserCanReachThisMachine()) openInBrowser(flow.url);
 		ctx.ui.notify(
-			`Sign in to DevSpec (${label}): open this link in a browser, approve, then copy the code it shows:\n\n${flow.url}`,
+			`Sign in to Orcoro (${label}): open this link in a browser, approve, then copy the code it shows:\n\n${flow.url}`,
 			"info",
 		);
-		const pasted = (await ctx.ui.input("Paste the code from the DevSpec page", "code"))?.trim();
+		const pasted = (await ctx.ui.input("Paste the code from the Orcoro page", "code"))?.trim();
 		if (!pasted) {
-			ctx.ui.notify("DevSpec sign-in canceled.", "info");
+			ctx.ui.notify("Orcoro sign-in canceled.", "info");
 			return;
 		}
 		try {
 			await finishSignIn(ctx, endpoint, discovery, clientId, await flow.complete(pasted));
 		} catch (err) {
-			ctx.ui.notify(`DevSpec sign-in failed: ${failureText(err)}`, "error");
+			ctx.ui.notify(`Orcoro sign-in failed: ${failureText(err)}`, "error");
 		}
 		return;
 	}
@@ -195,13 +195,13 @@ async function login(args: string, ctx: ExtensionContext): Promise<void> {
 	try {
 		pending = await startLoopbackSignIn({ discovery, clientId });
 	} catch (err) {
-		ctx.ui.notify(`DevSpec sign-in failed: ${failureText(err)}`, "error");
+		ctx.ui.notify(`Orcoro sign-in failed: ${failureText(err)}`, "error");
 		return;
 	}
 	pendingSignIn = pending;
 	openInBrowser(pending.url);
 	ctx.ui.notify(
-		`Approve DevSpec (${label}) in your browser. If it did not open, open this link:\n\n${pending.url}\n\n` +
+		`Approve Orcoro (${label}) in your browser. If it did not open, open this link:\n\n${pending.url}\n\n` +
 			"Running Pi on a remote machine where a browser cannot open locally? Run /devspec.login --code instead.",
 		"info",
 	);
@@ -215,13 +215,13 @@ async function login(args: string, ctx: ExtensionContext): Promise<void> {
 		(err: unknown) => {
 			if (pendingSignIn !== pending) return;
 			pendingSignIn = null;
-			ctx.ui.notify(`DevSpec sign-in did not finish: ${failureText(err)}`, "warning");
+			ctx.ui.notify(`Orcoro sign-in did not finish: ${failureText(err)}`, "warning");
 		},
-	).catch((err: unknown) => ctx.ui.notify(`DevSpec sign-in failed: ${failureText(err)}`, "error"));
+	).catch((err: unknown) => ctx.ui.notify(`Orcoro sign-in failed: ${failureText(err)}`, "error"));
 }
 
 export default function (pi: ExtensionAPI) {
-	// The one start-up check found DevSpec offline, and a later background
+	// The one start-up check found Orcoro offline, and a later background
 	// connection proved it answers with this credential (item dffdc30a).
 	pi.events?.on(DEVSPEC_REACHABLE_EVENT, () => {
 		const ctx = offlineCtx;
@@ -232,14 +232,14 @@ export default function (pi: ExtensionAPI) {
 	});
 
 	pi.registerCommand("devspec.login", {
-		description: "Sign in to DevSpec through your browser (add --code on a machine your browser cannot reach).",
+		description: "Sign in to Orcoro through your browser (add --code on a machine your browser cannot reach).",
 		handler: async (args, ctx) => {
 			await login(args, ctx);
 		},
 	});
 
 	pi.registerCommand("devspec.logout", {
-		description: "Sign out of the current DevSpec server (staging and production are separate).",
+		description: "Sign out of the current Orcoro server (staging and production are separate).",
 		handler: async (_args, ctx) => {
 			const endpoint = mcpUrl();
 			pendingSignIn?.cancel();
@@ -261,33 +261,33 @@ export default function (pi: ExtensionAPI) {
 			const label = environmentLabel(endpoint);
 			const envNote = process.env[TOKEN_ENV_VAR]?.trim() ? ` ${envTokenNotice()}` : "";
 			ctx.ui.notify(
-				`${removed ? `Signed out of DevSpec (${label}).` : `Pi was not signed in to DevSpec (${label}).`}${envNote}`,
+				`${removed ? `Signed out of Orcoro (${label}).` : `Pi was not signed in to Orcoro (${label}).`}${envNote}`,
 				"info",
 			);
 		},
 	});
 
 	pi.registerCommand("devspec.status", {
-		description: "Show which DevSpec server Pi uses, who it is signed in as, and where its credential comes from.",
+		description: "Show which Orcoro server Pi uses, who it is signed in as, and where its credential comes from.",
 		handler: async (_args, ctx) => {
 			const endpoint = mcpUrl();
 			const label = environmentLabel(endpoint);
 			if (process.env[TOKEN_ENV_VAR]?.trim()) {
 				const who = verifiedPrincipal ?? (verifiedConnection ? "connected" : "not verified this session");
-				ctx.ui.notify(`DevSpec (${label}): using the token in ${TOKEN_ENV_VAR} · ${who} · ${endpoint}\n${envTokenNotice()}`, "info");
+				ctx.ui.notify(`Orcoro (${label}): using the token in ${TOKEN_ENV_VAR} · ${who} · ${endpoint}\n${envTokenNotice()}`, "info");
 				return;
 			}
 			const state = await loginState(endpoint);
 			if (state.kind === "ended") {
-				ctx.ui.notify(`DevSpec (${label}): ${signInEndedNotice()}`, "warning");
+				ctx.ui.notify(`Orcoro (${label}): ${signInEndedNotice()}`, "warning");
 				return;
 			}
 			if (state.kind === "none") {
-				ctx.ui.notify(`DevSpec (${label}): not signed in. Run /devspec.login to sign in through your browser.`, "warning");
+				ctx.ui.notify(`Orcoro (${label}): not signed in. Run /devspec.login to sign in through your browser.`, "warning");
 				return;
 			}
 			const who = verifiedPrincipal ?? state.login.signedInAs ?? "signed in";
-			ctx.ui.notify(`DevSpec (${label}): signed in through the browser as ${who} · ${endpoint}`, "info");
+			ctx.ui.notify(`Orcoro (${label}): signed in through the browser as ${who} · ${endpoint}`, "info");
 		},
 	});
 
@@ -301,18 +301,18 @@ export default function (pi: ExtensionAPI) {
 				const state = await loginState(endpoint);
 				ctx.ui.notify(
 					state.kind === "ended"
-						? `DevSpec: ${signInEndedNotice()}`
-						: `Welcome to DevSpec (${environmentLabel(endpoint)})! Run /devspec.login to sign in through your browser.`,
+						? `Orcoro: ${signInEndedNotice()}`
+						: `Welcome to Orcoro (${environmentLabel(endpoint)})! Run /devspec.login to sign in through your browser.`,
 					"warning",
 				);
 			}
 			return;
 		}
 		if (resolved.source === "env" && interactive && (await loginState(endpoint)).kind !== "none") {
-			ctx.ui.notify(`DevSpec: ${envTokenNotice()}`, "warning");
+			ctx.ui.notify(`Orcoro: ${envTokenNotice()}`, "warning");
 		}
 
-		setStatus(ctx, "DevSpec: …");
+		setStatus(ctx, "Orcoro: …");
 
 		// Verify once per process, in the background — never block startup,
 		// never on a timer (the per-token rate budget is shared across plugins).
@@ -321,7 +321,7 @@ export default function (pi: ExtensionAPI) {
 			void verifyToken(resolved.token)
 				.then(async (result) => {
 					const { isError, text } = unwrapMcpResult(result);
-					if (isError) throw new DevspecAuthError(text || "DevSpec did not accept the credential.");
+					if (isError) throw new DevspecAuthError(text || "Orcoro did not accept the credential.");
 					verifiedPrincipal = principalFrom(result);
 					verifiedConnection = true;
 					setStatus(ctx, undefined);
@@ -333,11 +333,11 @@ export default function (pi: ExtensionAPI) {
 				.catch((err: unknown) => {
 					if (err instanceof DevspecAuthError) {
 						// A refused credential is said plainly, with what to do next.
-						setStatus(ctx, "DevSpec: sign in again");
-						if (interactive) ctx.ui.notify(`DevSpec: ${err.message}`, "warning");
+						setStatus(ctx, "Orcoro: sign in again");
+						if (interactive) ctx.ui.notify(`Orcoro: ${err.message}`, "warning");
 						return;
 					}
-					setStatus(ctx, "DevSpec: offline?");
+					setStatus(ctx, "Orcoro: offline?");
 					offlineCtx = ctx;
 				});
 		} else {

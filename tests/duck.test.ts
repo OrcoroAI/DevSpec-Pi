@@ -32,14 +32,14 @@ test("no line leaves a background colour set at its end", () => {
 test("wide terminals get the side-by-side lockup", () => {
 	const lines = renderHeader(120);
 	assert.equal(lines.length, HEIGHT + 1); // mark + trailing blank, text sits beside
-	const withText = lines.filter((l) => l.includes("DevSpec"));
+	const withText = lines.filter((l) => l.includes("Orcoro"));
 	assert.equal(withText.length, 1);
 	assert.ok(withText[0]!.includes(TAGLINE));
 });
 
 test("the approved channel tagline fits at its exact lockup boundary", () => {
 	assert.equal(TAGLINE, "Your team’s knowledge, where you build.");
-	const boundary = WIDTH + 2 + visibleWidth(`DevSpec · ${TAGLINE}`);
+	const boundary = WIDTH + 2 + visibleWidth(`Orcoro · ${TAGLINE}`);
 	assert.ok(renderHeader(boundary).some((line) => line.includes(TAGLINE)));
 	assert.ok(!renderHeader(boundary - 1).some((line) => line.includes(TAGLINE)));
 });
@@ -47,13 +47,13 @@ test("the approved channel tagline fits at its exact lockup boundary", () => {
 test("mid-width terminals stack the wordmark under the mark", () => {
 	const lines = renderHeader(WIDTH + 4);
 	assert.equal(lines.length, HEIGHT + 3); // mark + wordmark + subtitle + blank
-	assert.ok(lines.some((l) => l.includes("DevSpec")));
+	assert.ok(lines.some((l) => l.includes("Orcoro")));
 });
 
 test("terminals too narrow for the mark drop it rather than wrap it", () => {
 	const lines = renderHeader(WIDTH - 1);
 	assert.equal(lines.length, 3); // wordmark + subtitle + blank
-	assert.ok(lines[0]!.includes("DevSpec"));
+	assert.ok(lines[0]!.includes("Orcoro"));
 	// The tagline does not fit either, so it is dropped.
 	assert.ok(!lines[0]!.includes(TAGLINE));
 });

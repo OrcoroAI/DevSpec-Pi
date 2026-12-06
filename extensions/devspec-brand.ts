@@ -1,7 +1,7 @@
 /**
- * DevSpec Pi — brand header.
+ * Orcoro Pi — brand header.
  *
- * Shows the DevSpec duck when pi launches (TUI only; headless modes never
+ * Shows the Orcoro duck when pi launches (TUI only; headless modes never
  * render a header). Toggle with /devspec.logo — persisted in
  * <pi-agent-dir>/devspec/brand.json.
  *
@@ -53,8 +53,8 @@ function fit(candidates: readonly (readonly [string, string])[], available: numb
 function textLines(available: number): [string, string] {
 	const wordmark = fit(
 		[
-			[`${TEAL}${BOLD}DevSpec${RESET}${DIM} · ${TAGLINE}${RESET}`, `DevSpec · ${TAGLINE}`],
-			[`${TEAL}${BOLD}DevSpec${RESET}`, "DevSpec"],
+			[`${TEAL}${BOLD}Orcoro${RESET}${DIM} · ${TAGLINE}${RESET}`, `Orcoro · ${TAGLINE}`],
+			[`${TEAL}${BOLD}Orcoro${RESET}`, "Orcoro"],
 		],
 		available,
 	);
@@ -129,12 +129,12 @@ export default function (pi: ExtensionAPI) {
 	});
 
 	pi.registerCommand("devspec.logo", {
-		description: "Toggle the DevSpec duck header on startup.",
+		description: "Toggle the Orcoro duck header on startup.",
 		handler: async (_args, ctx) => {
 			const next = !(await loadBrandPref());
 			await saveBrandPref(next);
 			applyHeader(ctx, next);
-			ctx.ui.notify(`DevSpec header ${next ? "on" : "off"}.`, "info");
+			ctx.ui.notify(`Orcoro header ${next ? "on" : "off"}.`, "info");
 		},
 	});
 }
