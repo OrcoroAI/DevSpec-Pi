@@ -14,10 +14,10 @@ test("names a room from --session and -s, including the resume-command payload",
 	assert.equal(namedSessionFromRemoteArg(`-s ${ROOM}`), ROOM);
 	assert.equal(namedSessionFromRemoteArg(`  --session ${SHORT}  `), SHORT);
 
-	// DevSpec resume: pi --session <chat> "/devspec.remote --session <room>"
+	// DevSpec resume: pi --session <chat> "/orcoro.remote --session <room>"
 	// Pi slash-command args are everything after the command name.
-	const resumePrompt = `/devspec.remote --session ${ROOM}`;
-	const args = resumePrompt.replace(/^\/devspec\.remote\s+/, "");
+	const resumePrompt = `/orcoro.remote --session ${ROOM}`;
+	const args = resumePrompt.replace(/^\/orcoro\.remote\s+/, "");
 	assert.equal(args, `--session ${ROOM}`);
 	assert.deepEqual(bondedRemoteAction(args), { type: "attach", sessionId: ROOM });
 });

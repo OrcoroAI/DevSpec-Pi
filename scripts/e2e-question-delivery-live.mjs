@@ -67,7 +67,7 @@ const owners = () => rows().filter(row => row.type === 'message' && row.message?
 const phase = value => writeFileSync(join(temp, 'phase.json'), JSON.stringify({ phase: value, room, native, at: new Date().toISOString() }), { mode: 0o600 });
 let attached = false;
 try {
-  await command('bond', `/devspec.remote --session ${room}`);
+  await command('bond', `/orcoro.remote --session ${room}`);
   await command('status', '/probe-live-status');
   const binding = JSON.parse(readFileSync(join(temp, 'live-status.json'), 'utf8'));
   assert(binding.connectionId && binding.sessionId === room && binding.mode === 'rpc', 'Exact test attachment required before any question/jobs'); attached = true;

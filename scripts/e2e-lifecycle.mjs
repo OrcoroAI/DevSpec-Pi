@@ -72,7 +72,7 @@ function waitFor(pred, timeoutMs, what) {
 }
 
 try {
-	send({ id: "remote", type: "prompt", message: `/devspec.remote --session ${sessionId}` });
+	send({ id: "remote", type: "prompt", message: `/orcoro.remote --session ${sessionId}` });
 	await waitFor((e) => e.type === "response" && e.id === "remote" && e.success === true, 30_000, "remote ack");
 	await new Promise((r) => setTimeout(r, 4000));
 	console.log("bonded + attached");
@@ -248,7 +248,7 @@ try {
 	if (answerRows[0].id === recap4[0].id) fail("immediate answer and recap collapsed onto one row");
 	console.log("pending-bg interruption: local prompt once, immediate answer + later recap ✔");
 
-	send({ id: "stop", type: "prompt", message: "/devspec.remote stop" });
+	send({ id: "stop", type: "prompt", message: "/orcoro.remote stop" });
 	await waitFor((e) => e.type === "response" && e.id === "stop", 15_000, "stop ack");
 	console.log("E2E PASS");
 } catch (err) {

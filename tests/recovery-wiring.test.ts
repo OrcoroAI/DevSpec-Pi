@@ -66,7 +66,7 @@ test("prolonged failure warns once with the manual action; recovery is reported 
 	assert.match(remote, /connection recovered\./, "recovery is reported");
 });
 
-test("/devspec.remote reconnect hurries the next lap without rebuilding state", () => {
+test("/orcoro.remote reconnect hurries the next lap without rebuilding state", () => {
 	assert.match(remote, /arg === "reconnect" \|\| arg === "retry"/, "reconnect subcommand exists");
 	const at = remote.indexOf('arg === "reconnect"');
 	const window = remote.slice(at, at + 1200);

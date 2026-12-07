@@ -1,5 +1,5 @@
 /**
- * Parse `/devspec.remote` arguments that name a room.
+ * Parse `/orcoro.remote` arguments that name a room.
  *
  * Interactive Pi auto-bonds on session_start, so by the time this command
  * runs a pump already exists. Naming a session must attach that bond — not

@@ -60,7 +60,7 @@ test("a disconnected browser sign-in is a credential rejection that says where t
 	assert.equal(isSignedOutAuthError(mapped), true);
 	assert.equal(
 		mapped.message,
-		"This tool was disconnected from your DevSpec account. You can reconnect it from Agent setup in your DevSpec settings. Then run /devspec.login.",
+		"This tool was disconnected from your DevSpec account. You can reconnect it from Agent setup in your DevSpec settings. Then run /orcoro.login.",
 	);
 	assert.equal(isRecoverableTransportError(mapped), false);
 });
@@ -157,7 +157,7 @@ test("Connection closed / -32000 is recoverable transport, not a human End", () 
 });
 
 test("only a rejected token ends the bond from the client", () => {
-	const auth = new DevspecAuthError("DevSpec rejected the token (invalid or revoked). Run /devspec.login.");
+	const auth = new DevspecAuthError("DevSpec rejected the token (invalid or revoked). Run /orcoro.login.");
 	assert.equal(shouldEndBondOnPollFailure(auth), true);
 	assert.equal(isRecoverableTransportError(auth), false);
 });

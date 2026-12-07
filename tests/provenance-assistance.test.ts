@@ -197,7 +197,7 @@ test("registered tool handler injects one model-visible steer without blocking",
 		registerCommand(name: string, command: { handler: (...args: any[]) => unknown }) { commands.set(name, command); },
 	} as unknown as ExtensionAPI;
 	provenanceExtension(pi);
-	assert.ok(commands.has("devspec.pin"));
+	assert.ok(commands.has("orcoro.pin"));
 
 	const cwd = mkdtempSync(join(tmpdir(), "devspec-pi-nudge-"));
 	try {
@@ -209,7 +209,7 @@ test("registered tool handler injects one model-visible steer without blocking",
 		await settleAsync(250);
 		assert.equal(sent.length, 0, "an unpinned folder has no positive local jurisdiction");
 
-		await commands.get("devspec.pin")?.handler(PROJECT, { cwd, ui: { notify() {} } });
+		await commands.get("orcoro.pin")?.handler(PROJECT, { cwd, ui: { notify() {} } });
 		assert.equal(handlers.get("tool_call")?.({ toolName: "edit", input: { path: "x" } }, ctx), undefined, "tool_call returns synchronously");
 		assert.equal(await waitFor(() => sent.length === 1), true, "the pinned nudge arrives");
 		assert.equal(sent[0]?.message.customType, "devspec-provenance-nudge");
@@ -283,7 +283,7 @@ test("reload during detached resolution cannot deliver stale or consume the mark
 	rmSync(cwd, { recursive: true, force: true });
 });
 
-test("/devspec.pin is the explicit local write; generic extension startup writes nothing", async () => {
+test("/orcoro.pin is the explicit local write; generic extension startup writes nothing", async () => {
 	resetWorkStateForTests();
 	const commands = new Map<string, { handler: (...args: any[]) => unknown }>();
 	const pi = {
@@ -297,7 +297,7 @@ test("/devspec.pin is the explicit local write; generic extension startup writes
 	try {
 		assert.equal(await resolveProjectPin(cwd, join(cwd, "no-home")), null);
 		assert.equal(existsSync(join(cwd, ".devspec", "project.json")), false);
-		const command = commands.get("devspec.pin");
+		const command = commands.get("orcoro.pin");
 		assert.ok(command);
 		await command.handler(PROJECT, {
 			cwd,

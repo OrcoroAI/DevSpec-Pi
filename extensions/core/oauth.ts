@@ -355,12 +355,12 @@ export async function startLoopbackSignIn(input: {
 		const params = requestUrl.searchParams;
 		if (params.get("state") !== state) {
 			// Not our request (or a replay): never exchange a code we did not ask for.
-			reply(res, 400, page("Sign-in not recognised", "This sign-in was not started by this Pi. Start again with /devspec.login.", logoUrl));
+			reply(res, 400, page("Sign-in not recognised", "This sign-in was not started by this Pi. Start again with /orcoro.login.", logoUrl));
 			return;
 		}
 		const iss = params.get("iss");
 		if (iss !== null && iss.replace(/\/+$/, "") !== input.discovery.issuer) {
-			reply(res, 400, page("Sign-in not recognised", "This sign-in came back from a different server. Start again with /devspec.login.", logoUrl));
+			reply(res, 400, page("Sign-in not recognised", "This sign-in came back from a different server. Start again with /orcoro.login.", logoUrl));
 			finish(new SignInError("The sign-in came back from a different server."));
 			return;
 		}
@@ -372,7 +372,7 @@ export async function startLoopbackSignIn(input: {
 		}
 		const code = params.get("code");
 		if (!code) {
-			reply(res, 400, page("Sign-in incomplete", "The browser did not bring back a sign-in. Start again with /devspec.login.", logoUrl));
+			reply(res, 400, page("Sign-in incomplete", "The browser did not bring back a sign-in. Start again with /orcoro.login.", logoUrl));
 			return;
 		}
 		finished = true;
@@ -395,7 +395,7 @@ export async function startLoopbackSignIn(input: {
 	const { port } = server.address() as AddressInfo;
 	redirectUri = `http://127.0.0.1:${port}/callback`;
 	timer = setTimeout(
-		() => finish(new SignInError("Sign-in timed out waiting for the browser. Run /devspec.login to try again.")),
+		() => finish(new SignInError("Sign-in timed out waiting for the browser. Run /orcoro.login to try again.")),
 		input.waitMs ?? SIGN_IN_WAIT_MS,
 	);
 	timer.unref();
@@ -435,7 +435,7 @@ export function startCopyCodeSignIn(input: {
 			const hash = value.lastIndexOf("#");
 			const code = hash > 0 ? value.slice(0, hash) : "";
 			if (!code || value.slice(hash + 1) !== state) {
-				throw new SignInError("That code is not from this sign-in. Copy the whole code from the page, or run /devspec.login again.");
+				throw new SignInError("That code is not from this sign-in. Copy the whole code from the page, or run /orcoro.login again.");
 			}
 			return exchangeCode({ discovery: input.discovery, clientId: input.clientId, code, redirectUri: input.codePageUrl, verifier }, fetchImpl);
 		},

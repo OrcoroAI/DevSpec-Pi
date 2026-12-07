@@ -66,7 +66,7 @@ export function installProjectSelection(pi: ExtensionAPI, deps: ProjectSelection
 	async function accessible(ctx: ExtensionContext, selector?: string, reach?: ReachOptions): Promise<ProjectCandidate | null> {
 		const deadline = reachDeadline(reach);
 		const auth = await resolveToken();
-		if (!auth) throw new Error("Not connected to DevSpec — /devspec.login first.");
+		if (!auth) throw new Error("Not connected to DevSpec — /orcoro.login first.");
 		const raw = await callDevspec(auth.token, "list_projects", {}, { lane: "work", ...(deadline === undefined ? {} : { deadline }) });
 		const data = projectResultData(raw);
 		if (!Array.isArray(data?.projects)) throw new Error("DevSpec did not return a project list. Please retry.");
@@ -111,7 +111,7 @@ export function installProjectSelection(pi: ExtensionAPI, deps: ProjectSelection
 				if (!selected) return { ok: false, cancelled: true, error: "Project selection cancelled; not connected." };
 				project = selected;
 				const current = getProjectChoice()?.project.id ?? getBond()?.projectId;
-				if (current && current !== project.id) return { ok: false, error: "This conversation already uses another project. Use /devspec.project choose to start a fresh conversation.", errorKind: "api" };
+				if (current && current !== project.id) return { ok: false, error: "This conversation already uses another project. Use /orcoro.project choose to start a fresh conversation.", errorKind: "api" };
 			}
 			let outcome = await deps.attempt(ctx, room, project, reach);
 			if (!outcome.ok && outcome.projectChoice && !project && options.pickProject !== false) {
@@ -154,8 +154,8 @@ export function installProjectSelection(pi: ExtensionAPI, deps: ProjectSelection
 		}
 	}
 
-	pi.registerCommand("devspec.project", {
-		description: "Show or choose this conversation's project; remember or forget a folder default. Usage: /devspec.project [status|choose|remember|forget|<name-or-id>]",
+	pi.registerCommand("orcoro.project", {
+		description: "Show or choose this conversation's project; remember or forget a folder default. Usage: /orcoro.project [status|choose|remember|forget|<name-or-id>]",
 		handler: async (args, ctx) => {
 			try {
 				let command = args.trim();
@@ -172,11 +172,11 @@ export function installProjectSelection(pi: ExtensionAPI, deps: ProjectSelection
 				}
 				if (!command || command === "status") {
 					const pin = await resolveProjectPinFile(ctx.cwd);
-					ctx.ui.notify(`${current ? projectDetails(current) : "No conversation project selected."}\n${getBond() ? "Connected" : "Not connected"}\nFolder default: ${pin ? `${pin.projectId} at ${pin.path}` : "none"}\n/devspec.project choose | remember | forget`, "info");
+					ctx.ui.notify(`${current ? projectDetails(current) : "No conversation project selected."}\n${getBond() ? "Connected" : "Not connected"}\nFolder default: ${pin ? `${pin.projectId} at ${pin.path}` : "none"}\n/orcoro.project choose | remember | forget`, "info");
 					return;
 				}
 				if (command === "remember") {
-					if (!current) throw new Error("Choose a project for this conversation first: /devspec.project choose");
+					if (!current) throw new Error("Choose a project for this conversation first: /orcoro.project choose");
 					await remember(ctx, current.project); return;
 				}
 				if (command === "forget") {

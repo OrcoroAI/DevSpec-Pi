@@ -93,7 +93,7 @@ async function scenario(name) {
 		let pending = ""; const decoder = new StringDecoder("utf8");
 		child.stdout.on("data", (b) => { pending += decoder.write(b); let i; while ((i = pending.indexOf("\n")) >= 0) { const line = pending.slice(0, i); pending = pending.slice(i + 1); try { const e = JSON.parse(line); events.push({ at: Date.now(), phase, type: e.type, id: e.id, success: e.success }); if (e.type === "extension_ui_request" && e.method === "notify") notifications.push({ phase, level: e.notifyType, message: e.message }); if (e.type === "extension_error") errors.push(String(e.error)); } catch { errors.push("non-JSON stdout"); } } });
 		child.stderr.on("data", (b) => { const t = String(b); if (!t.includes("ExperimentalWarning") && !t.includes("trace-warnings")) errors.push(t.slice(0, 500)); });
-		send("bond", attached ? `/devspec.remote --session ${room}` : "/devspec.remote");
+		send("bond", attached ? `/orcoro.remote --session ${room}` : "/orcoro.remote");
 		await until(() => events.some((e) => e.id === "bond" && e.success), "bond");
 		await until(() => calls.some((c) => c.name === "poll_connection"), "first poll");
 		if (name === "queued") {

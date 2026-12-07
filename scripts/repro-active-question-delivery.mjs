@@ -217,7 +217,7 @@ try {
   child.stdout.on('data', () => {}); child.stderr.on('data', () => {});
   await until(() => existsSync(join(temp, 'tui-ready.json')), 'actual TUI startup');
   assert.equal(JSON.parse(readFileSync(join(temp, 'tui-ready.json'), 'utf8')).mode, 'tui');
-  child.stdin.write(`/devspec.remote --session ${room}\r`);
+  child.stdin.write(`/orcoro.remote --session ${room}\r`);
   await until(() => calls.some(call => call.name === 'poll_connection'), 'TUI bond');
   enabled = true; wake();
   await until(() => existsSync(join(temp, 'question-started')) && acked, 'exact question applied and ACKed');

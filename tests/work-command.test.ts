@@ -8,7 +8,7 @@ const source = readFileSync(
 	"utf8",
 );
 
-test("/devspec.work is one explicit selection and has no independent queue drain", () => {
+test("/orcoro.work is one explicit selection and has no independent queue drain", () => {
 	assert.doesNotMatch(source, /get_next_work_item/);
 	assert.doesNotMatch(source, /fetchNextFromQueue/);
 	assert.match(source, /Choose one task to work on/);

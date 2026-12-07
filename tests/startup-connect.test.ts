@@ -299,14 +299,14 @@ test("a DevSpec that answers with a refusal is reported at start-up and not retr
 	assert.equal(devspec.registrations(), 1);
 });
 
-test("/devspec.remote stop ends the background retries", async () => {
+test("/orcoro.remote stop ends the background retries", async () => {
 	setReachTimingForTests({ limitMs: 100, intervalMs: 100 });
 	const devspec = new ScriptedDevspec();
 	devspec.install();
 	const pi = await loadRemote();
 
 	await pi.start();
-	await pi.command("devspec.remote", "stop");
+	await pi.command("orcoro.remote", "stop");
 	assert.match(pi.notices.at(-1)!.message, /stopped trying to connect/);
 	const handshakes = devspec.handshakes;
 	devspec.mode = "answer";

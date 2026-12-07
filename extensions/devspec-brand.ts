@@ -2,7 +2,7 @@
  * Orcoro Pi — brand header.
  *
  * Shows the Orcoro duck when pi launches (TUI only; headless modes never
- * render a header). Toggle with /devspec.logo — persisted in
+ * render a header). Toggle with /orcoro.logo — persisted in
  * <pi-agent-dir>/devspec/brand.json.
  *
  * The duck itself lives in core/duck.ts. This module only lays it out: the
@@ -60,8 +60,8 @@ function textLines(available: number): [string, string] {
 	);
 	const subtitle = fit(
 		[
-			[`${DIM}on pi v${VERSION} · /devspec.help${RESET}`, `on pi v${VERSION} · /devspec.help`],
-			[`${DIM}/devspec.help${RESET}`, "/devspec.help"],
+			[`${DIM}on pi v${VERSION} · /orcoro.help${RESET}`, `on pi v${VERSION} · /orcoro.help`],
+			[`${DIM}/orcoro.help${RESET}`, "/orcoro.help"],
 		],
 		available,
 	);
@@ -128,7 +128,7 @@ export default function (pi: ExtensionAPI) {
 		applyHeader(ctx, await loadBrandPref());
 	});
 
-	pi.registerCommand("devspec.logo", {
+	pi.registerCommand("orcoro.logo", {
 		description: "Toggle the Orcoro duck header on startup.",
 		handler: async (_args, ctx) => {
 			const next = !(await loadBrandPref());

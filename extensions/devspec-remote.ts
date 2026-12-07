@@ -1,8 +1,8 @@
 /**
  * DevSpec Pi — remote control (Phase 4, slice 1).
  *
- *   /devspec.remote [--session <id>]   bond this pi session as DevSpec capacity
- *   /devspec.remote stop               end the bond (sticky 'local_stop')
+ *   /orcoro.remote [--session <id>]   bond this pi session as DevSpec capacity
+ *   /orcoro.remote stop               end the bond (sticky 'local_stop')
  *
  * Design (VISION.md):
  * - Bond key = the pi session id (conversation id — never cwd/shell).
@@ -2471,7 +2471,7 @@ function notify(ctx: ExtensionContext | null, message: string, level: "info" | "
 }
 
 function notifyAutoBonded(ctx: ExtensionContext, codename: string | undefined): void {
-	notify(ctx, `DevSpec remote: auto-bonded as ${codename ?? "agent"} — you're reachable from the Agents page. /devspec.remote stop to end.`);
+	notify(ctx, `DevSpec remote: auto-bonded as ${codename ?? "agent"} — you're reachable from the Agents page. /orcoro.remote stop to end.`);
 }
 
 function notifyAutoBondFailed(ctx: ExtensionContext, outcome: ProjectBondOutcome): void {
@@ -4202,7 +4202,7 @@ async function pumpLoop(ctx: ExtensionContext): Promise<void> {
 					continue;
 				}
 				if (failure.authFailed) {
-					notify(ctx, "DevSpec remote: credentials rejected — bond ended. /devspec.login to reconnect.", "error");
+					notify(ctx, "DevSpec remote: credentials rejected — bond ended. /orcoro.login to reconnect.", "error");
 					await stopPump(ctx, "auth");
 					return;
 				}
@@ -4217,7 +4217,7 @@ async function pumpLoop(ctx: ExtensionContext): Promise<void> {
 				// Prolonged failure, still retrying: say so once, with the one
 				// manual action that helps. Short blips stay quiet by design.
 				notifiedDegraded = true;
-				notify(ctx, "DevSpec remote: connection troubled — retrying automatically. /devspec.remote reconnect to retry now.", "warning");
+				notify(ctx, "DevSpec remote: connection troubled — retrying automatically. /orcoro.remote reconnect to retry now.", "warning");
 			}
 			void beatBusy(active.busy);
 			await retryAfterPollFailure(active);
@@ -4814,7 +4814,7 @@ async function clearForOwner(ctx: ExtensionContext): Promise<void> {
 }
 
 /**
- * Register/revive the bond and start the pump. Shared by /devspec.remote and
+ * Register/revive the bond and start the pump. Shared by /orcoro.remote and
  * the auto-bond on session_start. Never throws. `reach.reachLimitMs` bounds the
  * whole attempt's wait on DevSpec, from here (item dffdc30a).
  */
@@ -4822,7 +4822,7 @@ async function bondNow(ctx: ExtensionContext, sessionArg?: string, project?: Pro
 	const deadline = reach?.reachLimitMs === undefined ? undefined : Date.now() + reach.reachLimitMs;
 	const reachBy = deadline === undefined ? {} : { deadline };
 	const resolved = await resolveToken();
-	if (!resolved) return { ok: false, error: "Not connected to DevSpec — /devspec.login first.", errorKind: "auth" };
+	if (!resolved) return { ok: false, error: "Not connected to DevSpec — /orcoro.login first.", errorKind: "auth" };
 
 	// Bond key = this pi conversation's id (never cwd/shell). The server
 	// revives the same (owner, local_id) bond within its 24h window.
@@ -4905,8 +4905,8 @@ async function bondNow(ctx: ExtensionContext, sessionArg?: string, project?: Pro
 		}
 	}
 
-	// Another connect in this conversation (a person's /devspec.project or
-	// /devspec.remote, or a background retry) finished while this one waited on
+	// Another connect in this conversation (a person's /orcoro.project or
+	// /orcoro.remote, or a background retry) finished while this one waited on
 	// DevSpec: it already runs the pump, so never start a second one.
 	if (pump) return { ok: true, codename: pump.bond.codename, attached: Boolean(pump.bond.sessionId) };
 	setBond(bond);
@@ -5091,7 +5091,7 @@ export default function (pi: ExtensionAPI) {
 			}
 			if (outcome.unreachable || outcome.busy) return "retry";
 			if (outcome.projectChoice) {
-				notify(ctx, "DevSpec can be reached again. Run /devspec.remote to choose this conversation's project and connect.", "info");
+				notify(ctx, "DevSpec can be reached again. Run /orcoro.remote to choose this conversation's project and connect.", "info");
 				return "done";
 			}
 			notifyAutoBondFailed(ctx, outcome);
@@ -5592,7 +5592,7 @@ export default function (pi: ExtensionAPI) {
 	};
 
 	// Where each input came from (item 7a4d04fd). Only interactive/RPC input, or
-	// the extension's own send on the owner's behalf (/devspec.work), is typed;
+	// the extension's own send on the owner's behalf (/orcoro.work), is typed;
 	// the user message that carries it later is admitted as the owner's request.
 	pi.on("input", (event) => {
 		typedInputLedger().noteInput(event);
@@ -6557,7 +6557,7 @@ export default function (pi: ExtensionAPI) {
 		}
 	});
 
-	pi.registerCommand("devspec.reload", {
+	pi.registerCommand("orcoro.reload", {
 		description: "Reload this Pi extension (same as /reload). Used by DevSpec CONTROL.",
 		handler: async (_args, ctx) => {
 			await ctx.reload();
@@ -6565,14 +6565,14 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	pi.registerCommand("devspec.remote", {
-		description: "Connect this Pi conversation. Usage: /devspec.remote [--project <name-or-id>] [--session <id>] | stop | reconnect | auto [on|off] | preempt [on|off]",
+	pi.registerCommand("orcoro.remote", {
+		description: "Connect this Pi conversation. Usage: /orcoro.remote [--project <name-or-id>] [--session <id>] | stop | reconnect | auto [on|off] | preempt [on|off]",
 		handler: async (args, ctx) => {
 			const parsed = projectRemoteArgs(args);
 			if (parsed.error) { notify(ctx, parsed.error, "error"); return; }
 			const arg = parsed.remaining;
 			if (arg && !namedSessionFromRemoteArg(arg) && !/^(?:stop|off|end|reconnect|retry|auto(?: (?:on|off))?|preempt(?: (?:on|off))?)$/.test(arg)) {
-				notify(ctx, "Unknown Remote arguments. Use --project <name-or-id>, --session <id>, or /devspec.help.", "error"); return;
+				notify(ctx, "Unknown Remote arguments. Use --project <name-or-id>, --session <id>, or /orcoro.help.", "error"); return;
 			}
 			if (parsed.selector && arg && !namedSessionFromRemoteArg(arg)) { notify(ctx, "Combine --project only with a room selector, not a control command.", "error"); return; }
 
@@ -6580,7 +6580,7 @@ export default function (pi: ExtensionAPI) {
 				if (!pump) {
 					if (backgroundConnect.active) {
 						backgroundConnect.cancel();
-						notify(ctx, "DevSpec remote: stopped trying to connect. /devspec.remote connects when you're ready.", "info");
+						notify(ctx, "DevSpec remote: stopped trying to connect. /orcoro.remote connects when you're ready.", "info");
 						return;
 					}
 					notify(ctx, "DevSpec remote: not bonded.", "info");
@@ -6596,7 +6596,7 @@ export default function (pi: ExtensionAPI) {
 				const sub = arg.split(/\s+/)[1];
 				if (sub === "on" || sub === "off") {
 					const next = await saveSettings({ autoBond: sub === "on" });
-					notify(ctx, `DevSpec remote: auto-bond ${next.autoBond ? "ON — new interactive sessions bond on launch" : "OFF — bond manually with /devspec.remote"}.`);
+					notify(ctx, `DevSpec remote: auto-bond ${next.autoBond ? "ON — new interactive sessions bond on launch" : "OFF — bond manually with /orcoro.remote"}.`);
 				} else {
 					const cur = await loadSettings();
 					notify(ctx, `DevSpec remote: auto-bond is ${cur.autoBond ? "on" : "off"} (interactive sessions only).`);
@@ -6649,14 +6649,14 @@ export default function (pi: ExtensionAPI) {
 						const selected = await projectSelection.resolve(ctx, parsed.selector);
 						if (!selected) return;
 						if (selected.id !== pump.bond.projectId) {
-							notify(ctx, "Already connected to another project. Use /devspec.project choose to start a fresh conversation.", "warning"); return;
+							notify(ctx, "Already connected to another project. Use /orcoro.project choose to start a fresh conversation.", "warning"); return;
 						}
 					} catch (err) { notify(ctx, err instanceof Error ? err.message : String(err), "error"); return; }
 				}
 				const action = bondedRemoteAction(arg);
 				// Already bonded, and no room named — nothing to do.
 				if (action.type === "report_already_bonded") {
-					notify(ctx, `DevSpec remote: already bonded as ${pump.bond.codename ?? pump.bond.connectionId}. Use /devspec.remote stop first.`, "warning");
+					notify(ctx, `DevSpec remote: already bonded as ${pump.bond.codename ?? pump.bond.connectionId}. Use /orcoro.remote stop first.`, "warning");
 					return;
 				}
 
@@ -6664,13 +6664,13 @@ export default function (pi: ExtensionAPI) {
 				//
 				// Refusing here used to make `--session` unreachable in practice.
 				// Interactive Pi auto-bonds on session_start, so by the time any
-				// `/devspec.remote --session <id>` runs — a resume command, a
+				// `/orcoro.remote --session <id>` runs — a resume command, a
 				// copied attach line, or a person typing it — there is always a
 				// bond, and the guard swallowed the room. Naming a session is an
 				// explicit instruction to be in that room, not a duplicate connect.
 				const resolved = await resolveToken();
 				if (!resolved) {
-					notify(ctx, "DevSpec remote: not connected to DevSpec — /devspec.login first.", "warning");
+					notify(ctx, "DevSpec remote: not connected to DevSpec — /orcoro.login first.", "warning");
 					return;
 				}
 				try {

@@ -50,7 +50,7 @@ const waitFor = (pred, ms, what) => new Promise((res, rej) => {
 });
 
 try {
-	send({ id: "r", type: "prompt", message: `/devspec.remote --session ${sessionId}` });
+	send({ id: "r", type: "prompt", message: `/orcoro.remote --session ${sessionId}` });
 	await waitFor((e) => e.type === "response" && e.id === "r" && e.success, 30_000, "remote ack");
 	await new Promise((r) => setTimeout(r, 4000));
 
@@ -79,7 +79,7 @@ try {
 	if (!sawWake) fail("no push wake in the pump's debug log");
 	console.log("pump woke via SSE ✔");
 
-	send({ id: "s", type: "prompt", message: "/devspec.remote stop" });
+	send({ id: "s", type: "prompt", message: "/orcoro.remote stop" });
 	await waitFor((e) => e.type === "response" && e.id === "s", 15_000, "stop ack");
 	console.log("E2E PASS");
 } catch (err) {

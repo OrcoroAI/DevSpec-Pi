@@ -240,7 +240,7 @@ export default function (pi: ExtensionAPI, overrides: Partial<MemoryDeps> = {}) 
 		};
 	});
 
-	pi.registerCommand("devspec.review", {
+	pi.registerCommand("orcoro.review", {
 		description: "List the open review questions (possibly out of date, or waiting for someone's OK) seen on records in this session's project.",
 		handler: async (_args, ctx) => {
 			const token = await deps.resolveToken();

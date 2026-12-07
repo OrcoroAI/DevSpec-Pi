@@ -1,7 +1,7 @@
 /**
  * DevSpec Pi — explicit work selection and package help.
  *
- * /devspec.work [id-or-prefix]
+ * /orcoro.work [id-or-prefix]
  *   Arg: resolve one explicit item.
  *   No arg: present an item selector when UI is available. It never drains a
  *   queue; task work is selected directly and reserved by the agent.
@@ -108,7 +108,7 @@ async function resolveItemArg(arg: string): Promise<{ id: string } | { error: st
 		const listing = matches.slice(0, 5).map((item) => `  ${item.id.slice(0, 8)}… ${item.title}`).join("\n");
 		return { error: `Ambiguous item “${arg}” — matches:\n${listing}\nPass a fuller id.` };
 	}
-	return { error: `No open task matches “${arg}”. Pass an id/title or run /devspec.work to choose explicitly.` };
+	return { error: `No open task matches “${arg}”. Pass an id/title or run /orcoro.work to choose explicitly.` };
 }
 
 async function selectExplicitItem(ctx: ExtensionContext): Promise<string | null> {
@@ -121,7 +121,7 @@ async function selectExplicitItem(ctx: ExtensionContext): Promise<string | null>
 		return null;
 	}
 	if (!ctx.hasUI) {
-		ctx.ui.notify("Pass an explicit task id to /devspec.work in this mode.", "warning");
+		ctx.ui.notify("Pass an explicit task id to /orcoro.work in this mode.", "warning");
 		return null;
 	}
 	const labels = itemCache.items.map((item) => `${item.id.slice(0, 8)}… ${item.title}`.trim());
@@ -154,17 +154,17 @@ export default function (pi: ExtensionAPI) {
 		void refreshItemCache(ctx.cwd);
 	});
 
-	pi.registerCommand("devspec.work", {
+	pi.registerCommand("orcoro.work", {
 		description: "Select one explicit DevSpec task to work on.",
 		getArgumentCompletions: completeItemArg,
 		handler: async (args, ctx: ExtensionContext) => {
 			const resolved = await resolveToken();
 			if (!resolved) {
-				ctx.ui.notify("Not connected to DevSpec — run /devspec.login first.", "warning");
+				ctx.ui.notify("Not connected to DevSpec — run /orcoro.login first.", "warning");
 				return;
 			}
 			if (!ctx.isIdle()) {
-				ctx.ui.notify("Agent is busy — use /devspec.work when the current turn finishes.", "warning");
+				ctx.ui.notify("Agent is busy — use /orcoro.work when the current turn finishes.", "warning");
 				return;
 			}
 
@@ -195,7 +195,7 @@ export default function (pi: ExtensionAPI) {
 				});
 				const delivery = recordActiveDelivery(kickoff, implementationContext);
 				const prompt = buildWorkPrompt(target, implementationContext);
-				// The owner typed /devspec.work here: the prompt it sends is their
+				// The owner typed /orcoro.work here: the prompt it sends is their
 				// request, admitted like anything they type (item 7a4d04fd).
 				markTypedSend(prompt);
 				try {
@@ -215,27 +215,27 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	pi.registerCommand("devspec.help", {
+	pi.registerCommand("orcoro.help", {
 		description: "What the DevSpec package provides, and connection state.",
 		handler: async (_args, ctx) => {
 			const resolved = await resolveToken();
 			const lines = [
 				"DevSpec commands:",
-				"  /devspec.login        — sign in through your browser (--code where your browser cannot reach this machine)",
-				"  /devspec.logout       — sign out of the DevSpec server Pi is using",
-				"  /devspec.status       — which DevSpec server Pi uses and who it is signed in as",
-				"  /devspec.work [item]  — pick one task to work (id or title, or a picker)",
-				"  /devspec.remote       — connect this conversation (--project <name-or-id>, --session <id>; stop | reconnect | auto on|off | preempt on|off)",
-				"  /devspec.project      — show this conversation's project; choose | remember | forget",
+				"  /orcoro.login        — sign in through your browser (--code where your browser cannot reach this machine)",
+				"  /orcoro.logout       — sign out of the DevSpec server Pi is using",
+				"  /orcoro.status       — which DevSpec server Pi uses and who it is signed in as",
+				"  /orcoro.work [item]  — pick one task to work (id or title, or a picker)",
+				"  /orcoro.remote       — connect this conversation (--project <name-or-id>, --session <id>; stop | reconnect | auto on|off | preempt on|off)",
+				"  /orcoro.project      — show this conversation's project; choose | remember | forget",
 				"  pi --devspec-project <name-or-id> — start a new conversation in a chosen project",
-				"  /devspec.pin <id>     — pin this folder to a DevSpec project",
-				"  /devspec.review       — the open review questions seen on records this session",
-				"  /devspec.reload       — reload this extension (same as /reload)",
-				"  /devspec.logo         — turn the duck header on or off",
+				"  /orcoro.pin <id>     — pin this folder to a DevSpec project",
+				"  /orcoro.review       — the open review questions seen on records this session",
+				"  /orcoro.reload       — reload this extension (same as /reload)",
+				"  /orcoro.logo         — turn the duck header on or off",
 				"",
 				"You or a teammate can ask Pi to take work from DevSpec remote control, and it reserves the tasks it is asked to work itself. Nothing is pushed to it, and this command never takes work from a queue.",
 				"DevSpec tools are built into this package. Other MCP servers you use stay available.",
-				`Connection: ${!resolved ? "not signed in — run /devspec.login" : resolved.source === "login" ? "signed in through your browser" : `using the token in ${TOKEN_ENV_VAR}`}`,
+				`Connection: ${!resolved ? "not signed in — run /orcoro.login" : resolved.source === "login" ? "signed in through your browser" : `using the token in ${TOKEN_ENV_VAR}`}`,
 			];
 			const guard = getAdapterGuardState();
 			if (guard.suppressed.length > 0) lines.push("", SUPPRESSION_NOTICE);

@@ -340,7 +340,7 @@ class UnreadableContract extends Error {}
  * without a Pi release. A section Pi cannot read — a schema_version it has no reader
  * for, or a shape it does not recognise — is carried exactly as served, with a notice
  * saying to update the extension; the other sections stay in force. Before this, one
- * changed field in any section Pi verified sent /devspec.work back to five generic
+ * changed field in any section Pi verified sent /orcoro.work back to five generic
  * local rules: from 2026-09-14 (flag_ruling_rule, 3dff471b) for three weeks, and again
  * when the server and Pi disagreed about commit references (96f3dfb7).
  *

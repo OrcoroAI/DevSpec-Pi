@@ -404,7 +404,7 @@ const TRAIL_REFUSAL_WORDS: Record<TrailRefusalCause, string> = {
 	filed_elsewhere: "DevSpec filed its latest update under different work, and Pi will not mix this work's steps into that work's Activity",
 	work_closed: "DevSpec had already closed this work, so its later steps have nowhere to go",
 	no_open_work: "DevSpec has no open record of this work to add steps to",
-	not_connected: "this Pi is no longer connected to the room. Run /devspec.remote reconnect if it should be",
+	not_connected: "this Pi is no longer connected to the room. Run /orcoro.remote reconnect if it should be",
 	room_moved_on: "the room has moved on to newer work",
 	not_saved: "DevSpec could not save its latest update. The next piece of work starts sending again",
 	needs_continuation: "DevSpec says this work continues an answered question, and Pi did not send it as that question's work",

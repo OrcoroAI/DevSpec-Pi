@@ -109,7 +109,7 @@ export async function runReloadLap(opts: {
 
 /**
  * Run Pi command-context reload (same as TUI /reload).
- * Event/pump ctx does not have reload(); sendUserMessage("/devspec.reload")
+ * Event/pump ctx does not have reload(); sendUserMessage("/orcoro.reload")
  * is not a substitute — it skips command execution (item e82a690a).
  */
 export async function reloadWithContext(

@@ -56,7 +56,7 @@ test("login, status and startup say plainly where the credential comes from", { 
       on: (name: string, handler: (event: unknown, ctx: ExtensionContext) => Promise<void>) => events.set(name, handler),
     } as unknown as ExtensionAPI);
 
-    await commands.get("devspec.status")!("", ctx);
+    await commands.get("orcoro.status")!("", ctx);
     assert.match(notices.at(-1)!, /\(staging\): not signed in\. Run \/devspec\.login to sign in through your browser\./);
     assert.doesNotMatch(notices.at(-1)!, /pasted token/i);
 
@@ -68,7 +68,7 @@ test("login, status and startup say plainly where the credential comes from", { 
     await mkdir(join(directory, "devspec"), { recursive: true });
     await writeFile(authFilePath(), JSON.stringify({ token: "dvs_legacy" }), "utf8");
     assert.deepEqual(await loginState(), { kind: "none", legacyToken: true });
-    await commands.get("devspec.status")!("", ctx);
+    await commands.get("orcoro.status")!("", ctx);
     assert.match(notices.at(-1)!, /\(staging\): not signed in\. Run \/devspec\.login to sign in through your browser\./);
     assert.doesNotMatch(notices.at(-1)!, /pasted token/i);
     await events.get("session_start")!({}, ctx);
@@ -80,7 +80,7 @@ test("login, status and startup say plainly where the credential comes from", { 
     const settled = new Promise<void>(resolve => { verificationFinished = resolve; });
     await events.get("session_start")!({}, ctx);
     await settled;
-    await commands.get("devspec.status")!("", ctx);
+    await commands.get("orcoro.status")!("", ctx);
     assert.match(notices.at(-1)!, /signed in through the browser as Ali Price/);
     assert.equal((await loginState()).kind, "active");
 
@@ -88,15 +88,15 @@ test("login, status and startup say plainly where the credential comes from", { 
     // success the next start would ignore, and both say how to remove it.
     process.env.DEVSPEC_MCP_TOKEN = "dvs_fixture";
     const before = notices.length;
-    await commands.get("devspec.login")!("", ctx);
+    await commands.get("orcoro.login")!("", ctx);
     assert.equal(notices.length, before + 1);
     assert.match(notices.at(-1)!, /DEVSPEC_MCP_TOKEN is set in this environment, so Pi uses that token and ignores a browser sign-in\. To use your browser sign-in, remove DEVSPEC_MCP_TOKEN/);
-    await commands.get("devspec.status")!("", ctx);
+    await commands.get("orcoro.status")!("", ctx);
     assert.match(notices.at(-1)!, /using the token in DEVSPEC_MCP_TOKEN[^]*ignores a browser sign-in/);
     delete process.env.DEVSPEC_MCP_TOKEN;
 
     // Signing out removes this server's login; nothing is left to use.
-    await commands.get("devspec.logout")!("", ctx);
+    await commands.get("orcoro.logout")!("", ctx);
     assert.match(notices.at(-1)!, /Signed out of Orcoro \(staging\)\./);
     assert.equal((await loginState()).kind, "none");
   } finally {
@@ -118,7 +118,7 @@ test("headless login points at browser sign-in from interactive Pi instead of wa
       registerCommand: (name: string, spec: { handler: (args: string, ctx: ExtensionContext) => Promise<void> }) => commands.set(name, spec.handler),
       on: () => {},
     } as unknown as ExtensionAPI);
-    await commands.get("devspec.login")!("", { hasUI: false, mode: "print", ui: { notify: (text: string) => notices.push(text), setStatus() {} } } as unknown as ExtensionContext);
+    await commands.get("orcoro.login")!("", { hasUI: false, mode: "print", ui: { notify: (text: string) => notices.push(text), setStatus() {} } } as unknown as ExtensionContext);
     // Sign-in is browser approval only (04a1fe8f): no token is offered as a way in.
     assert.match(notices.at(-1)!, /Orcoro sign-in happens in your browser from interactive Pi: run \/devspec\.login there/);
     assert.doesNotMatch(notices.at(-1)!, /DEVSPEC_MCP_TOKEN|access token/);

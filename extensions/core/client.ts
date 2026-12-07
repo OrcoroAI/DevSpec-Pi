@@ -417,7 +417,7 @@ export function mapClientError(err: unknown): Error {
 		);
 	}
 	if (structured.code === "invalid_api_token") {
-		return new DevspecAuthError("DevSpec rejected the token (invalid or revoked). Run /devspec.login.", structured.code);
+		return new DevspecAuthError("DevSpec rejected the token (invalid or revoked). Run /orcoro.login.", structured.code);
 	}
 	// A browser sign-in for a tool the person disconnected on the Agents page.
 	// DevSpec's own sentence says where to reconnect; signing in again follows.
@@ -425,21 +425,21 @@ export function mapClientError(err: unknown): Error {
 		const said = typeof structured.message === "string" && structured.message.trim()
 			? structured.message.trim()
 			: "Pi was disconnected from your DevSpec account. You can reconnect it from Agent setup in your DevSpec settings.";
-		return new DevspecAuthError(`${said} Then run /devspec.login.`, structured.code);
+		return new DevspecAuthError(`${said} Then run /orcoro.login.`, structured.code);
 	}
 	if (structured.code === "invalid_connection_capability") {
 		return new DevspecAuthError(
-			"DevSpec rejected the connection credentials (invalid or expired). Reconnecting — run /devspec.login if it persists.",
+			"DevSpec rejected the connection credentials (invalid or expired). Reconnecting — run /orcoro.login if it persists.",
 			structured.code,
 		);
 	}
 	// 2. Exact legacy server strings (pre-code servers). Narrow on purpose.
 	if (/Invalid or revoked API token/.test(message)) {
-		return new DevspecAuthError("DevSpec rejected the token (invalid or revoked). Run /devspec.login.", "invalid_api_token");
+		return new DevspecAuthError("DevSpec rejected the token (invalid or revoked). Run /orcoro.login.", "invalid_api_token");
 	}
 	if (/Invalid or expired connection capability/.test(message)) {
 		return new DevspecAuthError(
-			"DevSpec rejected the connection credentials (invalid or expired). Reconnecting — run /devspec.login if it persists.",
+			"DevSpec rejected the connection credentials (invalid or expired). Reconnecting — run /orcoro.login if it persists.",
 			"invalid_connection_capability",
 		);
 	}
@@ -809,7 +809,7 @@ export async function readDevspecResource(
 
 /**
  * Verify a token and return the server's identity payload (unwrapMcpResult
- * shape). Used by /devspec.login and the session-start status check.
+ * shape). Used by /orcoro.login and the session-start status check.
  */
 /** `endpoint` pins the check to one server (a new sign-in is verified where it was approved). */
 export async function verifyToken(token: string, endpoint?: string): Promise<unknown> {

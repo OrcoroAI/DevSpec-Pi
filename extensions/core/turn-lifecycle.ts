@@ -58,7 +58,7 @@ export function isHarnessOrigin(text: string, customType?: string | null): boole
 	if (SUBAGENT_NOTIFICATION_PREFIX.test(t)) return true;
 	if (GROUPED_SUBAGENT_NOTIFICATION_PREFIX.test(t)) return true;
 	// CONTROL reload queues this command; it is not a typed local prompt.
-	if (t === "/devspec.reload") return true;
+	if (t === "/orcoro.reload") return true;
 	return /^\[bg (completed|failed|killed)\]/m.test(t);
 }
 

@@ -704,9 +704,9 @@ describe("which input the owner typed", () => {
 		assert.equal(ledger.takeForMessage("rpc"), true);
 		ledger.noteInput({ text: "DevSpec recovery: continue", source: "extension", streamingBehavior: "followUp" });
 		assert.equal(ledger.takeForMessage("DevSpec recovery: continue"), false);
-		ledger.markTyped("/devspec.work prompt");
-		ledger.noteInput({ text: "/devspec.work prompt", source: "extension" });
-		assert.equal(ledger.takeForMessage("/devspec.work prompt"), true);
+		ledger.markTyped("/orcoro.work prompt");
+		ledger.noteInput({ text: "/orcoro.work prompt", source: "extension" });
+		assert.equal(ledger.takeForMessage("/orcoro.work prompt"), true);
 	});
 
 	test("a typed template Pi expanded still counts; an untyped send never takes a typed record", () => {

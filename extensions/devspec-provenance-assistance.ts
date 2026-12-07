@@ -205,12 +205,12 @@ export default function (pi: ExtensionAPI): void {
 		return undefined;
 	});
 
-	pi.registerCommand("devspec.pin", {
+	pi.registerCommand("orcoro.pin", {
 		description: "Explicitly associate this repository/folder with a DevSpec project id.",
 		handler: async (args, ctx) => {
 			const projectId = args.trim();
 			if (!FULL_PROJECT_ID.test(projectId)) {
-				ctx.ui.notify("Usage: /devspec.pin <full-project-uuid>", "warning");
+				ctx.ui.notify("Usage: /orcoro.pin <full-project-uuid>", "warning");
 				return;
 			}
 			try {

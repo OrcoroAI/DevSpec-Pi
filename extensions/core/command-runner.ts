@@ -2,7 +2,7 @@
  * In-process access to Pi's command context (items e82a690a, 6beb89c6).
  *
  * ctx.reload() and ctx.navigateTree() exist only on ExtensionCommandContext.
- * The pump/event ctx is ExtensionContext and does not have them. sendUserMessage("/devspec.reload")
+ * The pump/event ctx is ExtensionContext and does not have them. sendUserMessage("/orcoro.reload")
  * is not a substitute: it calls prompt({ expandPromptTemplates: false }) and
  * skips _tryExecuteExtensionCommand, so the slash becomes a user prompt.
  *

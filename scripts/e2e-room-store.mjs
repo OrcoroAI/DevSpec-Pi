@@ -140,10 +140,10 @@ function start() {
 const send = (id, message) => child.stdin.write(JSON.stringify({ id, type: "prompt", message }) + "\n");
 async function kill() { if (!child || child.exitCode !== null || child.signalCode !== null) return; const done = new Promise(r => child.once("exit", r)); child.kill("SIGTERM"); await done; }
 try {
-	start(); send("bond", `/devspec.remote --session ${roomId}`);
+	start(); send("bond", `/orcoro.remote --session ${roomId}`);
 	await until(() => snapshot()?.count >= 60, "first cached page");
 	await kill(); // real process restart while the older listing is still partial
-	start(); send("resume", `/devspec.remote --session ${roomId}`);
+	start(); send("resume", `/orcoro.remote --session ${roomId}`);
 	await until(() => snapshot()?.count === 125 && snapshot()?.progress?.complete, "resumed complete history");
 	assert(!existsSync(marker));
 	assert.deepEqual(snapshot()?.activity?.value?.entries, [{ kind: "task", id: uid(9990), relation: "produced" }]);
@@ -185,7 +185,7 @@ try {
 	assert.equal(existsSync(oldPath), false, "old attachment cache must be purged");
 	const currentPath = roomStorePath(cacheScope(), cacheRoot);
 	refused = true; wake(); await until(() => !existsSync(currentPath), "refusal purge");
-	send("stop", "/devspec.remote stop");
+	send("stop", "/orcoro.remote stop");
 	await until(() => events.some(e => e.type === "response" && e.id === "stop"), "stop response");
 	if (!readers) { assert.equal(events.some(e => e.type === "agent_start"), false); assert.equal(calls.includes("post_session_message"), false); }
 	console.log(JSON.stringify({ result: "PASS", host: "actual Pi RPC", transport: "loopback fixture, not deployed E2E", historyRecords: 125, restarted: true, reattachmentIsolated: true, refusalPurged: true, cachePurged: true, paidModelRequests: 0, serverRecordEvents: true, noticeReplySnapshot: true, ...(readers ? { nativeReaderWorkflow: true, fullCommand: true, stablePrefix: true, deliberateAttachmentFetch: true, speechCopies: 1, midTurnUnreadNotice: 1, unreadView: true } : { modelTurns: 0 }) }));

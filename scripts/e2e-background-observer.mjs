@@ -132,7 +132,7 @@ try {
 		}
 	});
 	child.stderr.on("data", chunk => { const message = String(chunk); if (!message.includes("ExperimentalWarning") && !message.includes("trace-warnings")) failures.push(message.slice(0, 1000)); });
-	child.stdin.write(JSON.stringify({ id: "bond", type: "prompt", message: `/devspec.remote --session ${room}` }) + "\n");
+	child.stdin.write(JSON.stringify({ id: "bond", type: "prompt", message: `/orcoro.remote --session ${room}` }) + "\n");
 	await until(() => events.some(event => event.id === "bond" && event.success) && calls.some(call => call.name === "poll_connection"), "bond and first poll");
 	if (local) child.stdin.write(JSON.stringify({ id: "local", type: "prompt", message: "BACKGROUND-OBSERVER-PROBE" }) + "\n");
 	else { enabled = true; for (const stream of streams) stream.write("event: wake\ndata: {}\n\n"); }

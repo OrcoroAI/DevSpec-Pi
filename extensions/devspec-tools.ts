@@ -7,7 +7,7 @@
  * verbs and post_session_message are never registered.
  *
  * Headless: tools work in every mode — errors come back as text the model can
- * act on (e.g. "run /devspec.login"), never as UI-only state.
+ * act on (e.g. "run /orcoro.login"), never as UI-only state.
  */
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
@@ -197,7 +197,7 @@ export function consumeResultMechanics(
 }
 
 const NOT_CONNECTED =
-	"Not signed in to DevSpec. Run /devspec.login to sign in through your browser " +
+	"Not signed in to DevSpec. Run /orcoro.login to sign in through your browser " +
 	"(add --code where your browser cannot reach this machine).";
 
 type CallCtx = { sessionManager: { getSessionId(): string }; cwd: string };

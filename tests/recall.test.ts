@@ -77,7 +77,7 @@ test("only a substantive request is recalled: no prompt, short, slash and DevSpe
 	assert.deepEqual(recallTurn(undefined), { recall: false, reason: "no_typed_prompt" });
 	assert.equal(recallTurn(typed("ok")).recall, false);
 	assert.equal(recallTurn(typed("yes do it now")).recall, false, "17 characters is an acknowledgement");
-	assert.equal(recallTurn(typed("/devspec.work e10f3ad1 — work this item please")).recall, false);
+	assert.equal(recallTurn(typed("/orcoro.work e10f3ad1 — work this item please")).recall, false);
 	assert.equal(recallTurn(typed("[DevSpec remote — check job to Calm Osprey]\nRule these entries carefully please")).recall, false);
 	assert.equal(recallTurn(typed("[DevSpec directed-question workflow continuation]\nThe person answered your question")).recall, false);
 	assert.equal(recallTurn(typed("### DevSpec memory — auto-recall\nleftover context block text")).recall, false);

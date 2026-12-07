@@ -2,11 +2,11 @@
  * Orcoro Pi — sign-in extension.
  *
  * Commands:
- *   /devspec.login [--code]  — sign in through the browser. `--code` (and any
+ *   /orcoro.login [--code]  — sign in through the browser. `--code` (and any
  *                              SSH session) uses the copy-a-code page instead
  *                              of a local listener.
- *   /devspec.logout          — sign out of the current Orcoro server only
- *   /devspec.status          — show which server, who, and where the credential
+ *   /orcoro.logout          — sign out of the current Orcoro server only
+ *   /orcoro.status          — show which server, who, and where the credential
  *                              comes from
  *
  * On session start: resolves the credential, says plainly when a sign-in is
@@ -47,7 +47,7 @@ let verifiedConnection = false;
 /** Where "Orcoro: offline?" is showing, so it can be cleared once Orcoro answers again. */
 let offlineCtx: ExtensionContext | null = null;
 
-/** At most one browser sign-in waits at a time; a new /devspec.login replaces it. */
+/** At most one browser sign-in waits at a time; a new /orcoro.login replaces it. */
 let pendingSignIn: PendingSignIn | null = null;
 
 function setStatus(ctx: ExtensionContext, text: string | undefined): void {
@@ -94,7 +94,7 @@ export function envTokenNotice(): string {
 
 function signInEndedNotice(): string {
 	return `Your Orcoro sign-in has ended, for example because Pi was disconnected on ${agentsSettingsUrl()}. ` +
-		"Run /devspec.login to sign in again.";
+		"Run /orcoro.login to sign in again.";
 }
 
 async function finishSignIn(
@@ -151,7 +151,7 @@ async function login(args: string, ctx: ExtensionContext): Promise<void> {
 		// Sign-in is browser approval only (04a1fe8f, 7e7f4091): a run with no terminal
 		// to show the approval link uses the sign-in made once from interactive Pi.
 		ctx.ui.notify(
-			"Orcoro sign-in happens in your browser from interactive Pi: run /devspec.login there (add --code where your browser cannot reach this machine). Pi runs on this computer then use that sign-in.",
+			"Orcoro sign-in happens in your browser from interactive Pi: run /orcoro.login there (add --code where your browser cannot reach this machine). Pi runs on this computer then use that sign-in.",
 			"warning",
 		);
 		return;
@@ -202,7 +202,7 @@ async function login(args: string, ctx: ExtensionContext): Promise<void> {
 	openInBrowser(pending.url);
 	ctx.ui.notify(
 		`Approve Orcoro (${label}) in your browser. If it did not open, open this link:\n\n${pending.url}\n\n` +
-			"Running Pi on a remote machine where a browser cannot open locally? Run /devspec.login --code instead.",
+			"Running Pi on a remote machine where a browser cannot open locally? Run /orcoro.login --code instead.",
 		"info",
 	);
 	// Wait in the background so Pi stays usable; the result arrives through the browser.
@@ -231,14 +231,14 @@ export default function (pi: ExtensionAPI) {
 		withLiveUi(ctx, () => setStatus(ctx, undefined));
 	});
 
-	pi.registerCommand("devspec.login", {
+	pi.registerCommand("orcoro.login", {
 		description: "Sign in to Orcoro through your browser (add --code on a machine your browser cannot reach).",
 		handler: async (args, ctx) => {
 			await login(args, ctx);
 		},
 	});
 
-	pi.registerCommand("devspec.logout", {
+	pi.registerCommand("orcoro.logout", {
 		description: "Sign out of the current Orcoro server (staging and production are separate).",
 		handler: async (_args, ctx) => {
 			const endpoint = mcpUrl();
@@ -267,7 +267,7 @@ export default function (pi: ExtensionAPI) {
 		},
 	});
 
-	pi.registerCommand("devspec.status", {
+	pi.registerCommand("orcoro.status", {
 		description: "Show which Orcoro server Pi uses, who it is signed in as, and where its credential comes from.",
 		handler: async (_args, ctx) => {
 			const endpoint = mcpUrl();
@@ -283,7 +283,7 @@ export default function (pi: ExtensionAPI) {
 				return;
 			}
 			if (state.kind === "none") {
-				ctx.ui.notify(`Orcoro (${label}): not signed in. Run /devspec.login to sign in through your browser.`, "warning");
+				ctx.ui.notify(`Orcoro (${label}): not signed in. Run /orcoro.login to sign in through your browser.`, "warning");
 				return;
 			}
 			const who = verifiedPrincipal ?? state.login.signedInAs ?? "signed in";
@@ -302,7 +302,7 @@ export default function (pi: ExtensionAPI) {
 				ctx.ui.notify(
 					state.kind === "ended"
 						? `Orcoro: ${signInEndedNotice()}`
-						: `Welcome to Orcoro (${environmentLabel(endpoint)})! Run /devspec.login to sign in through your browser.`,
+						: `Welcome to Orcoro (${environmentLabel(endpoint)})! Run /orcoro.login to sign in through your browser.`,
 					"warning",
 				);
 			}

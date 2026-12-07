@@ -86,7 +86,7 @@ test("project state clears the diagnostic footer and bare command offers a menu"
 	await controller.prepare(h.ctx);
 	assert.ok(h.statuses.length > 0);
 	assert.ok(h.statuses.every(status => status.key === "devspec-project" && status.text === undefined));
-	await h.commands.get("devspec.project")!("", h.ctx);
+	await h.commands.get("orcoro.project")!("", h.ctx);
 	assert.deepEqual(h.selects[0], ["Project details", "Choose project", "Remember for this folder", "Forget folder default"]);
 	assert.ok(h.notices.at(-1)!.includes(`Project ID: ${B.id}`));
 });
@@ -141,7 +141,7 @@ test("remember requires separate consent; forget leaves current conversation sel
 	assert.equal((await controller.connect(h.ctx)).ok, true);
 	assert.deepEqual(JSON.parse(await readFile(join(dir, ".devspec", "project.json"), "utf8")), { project_id: A.id, project_name: A.name });
 	assert.match(h.confirms[0]!, /shared folder configuration/);
-	await h.commands.get("devspec.project")!("forget", h.ctx);
+	await h.commands.get("orcoro.project")!("forget", h.ctx);
 	assert.equal(getProjectChoice()?.project.id, A.id);
 	await assert.rejects(access(join(dir, ".devspec", "project.json")));
 });
@@ -177,7 +177,7 @@ test("changing project uses a fresh native session seeded only with project inte
 		return { cancelled: false };
 	};
 	installProjectSelection(h.pi, { attempt: async () => ({ ok: true }), stop: async () => { stopped = true; } });
-	await h.commands.get("devspec.project")!("choose", h.ctx);
+	await h.commands.get("orcoro.project")!("choose", h.ctx);
 	assert.equal(stopped, true);
 	assert.equal((seeded[0]?.data as ProjectChoice).project.id, B.id);
 	assert.deepEqual(seeded[1], { type: "devspec-project-connect-once-v1", data: { requested: true } });

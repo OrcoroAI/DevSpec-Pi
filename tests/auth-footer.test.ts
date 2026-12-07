@@ -14,7 +14,7 @@ test("successful auth does not occupy the footer; identity stays in the status c
 	let verified!: () => void;
 	const settled = new Promise<void>(resolve => { verified = resolve; });
 	const ctx = { hasUI: true, mode: "tui", ui: {
-		setStatus: (key: string, value: string | undefined) => { statuses.push({ key, value }); if (value !== "DevSpec: …") verified(); },
+		setStatus: (key: string, value: string | undefined) => { statuses.push({ key, value }); if (value !== "Orcoro: …") verified(); },
 		notify: (text: string) => notices.push(text),
 	} } as unknown as ExtensionContext;
 	setLaneClientFactoryForTests(async () => ({ callTool: async () => ({ content: [{ type: "text", text: JSON.stringify({ principal: "DevSpec" }) }] }), readResource: async () => ({ contents: [] }), close: async () => {} }));
@@ -27,7 +27,7 @@ test("successful auth does not occupy the footer; identity stays in the status c
 		await settled;
 		assert.deepEqual(statuses.at(-1), { key: "devspec", value: undefined });
 		assert.ok(!statuses.some(status => status.value === "DevSpec: DevSpec"));
-		await commands.get("devspec.status")!("", ctx);
+		await commands.get("orcoro.status")!("", ctx);
 		assert.ok(notices.at(-1)!.includes("DevSpec"));
 	} finally {
 		setLaneClientFactoryForTests(null); resetClientCache();

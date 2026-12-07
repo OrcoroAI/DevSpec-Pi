@@ -1019,7 +1019,7 @@ interface InputRecord {
  * where input came from; the message_start that later carries it does not.
  * Every input is recorded in order — interactive and RPC input typed, the
  * extension's own sends untyped unless the extension marked them as sent on
- * the owner's behalf (/devspec.work) — and each user message that no command
+ * the owner's behalf (/orcoro.work) — and each user message that no command
  * binding claimed consumes one record: the one with its exact text, or else
  * the oldest typed one (Pi may have expanded a typed template or skill).
  * Automation runs, harness wakes and notices never arrive through `input` as
@@ -1117,7 +1117,7 @@ export function installServeToolSwitch(show: ((enabled: boolean) => void) | null
 	store().showServeTool = show;
 }
 
-/** The extension's own send on the owner's behalf (/devspec.work) is typed input. */
+/** The extension's own send on the owner's behalf (/orcoro.work) is typed input. */
 export function markTypedSend(text: string): void {
 	store().ledger.markTyped(text);
 }

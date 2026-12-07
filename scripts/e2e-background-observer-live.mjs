@@ -69,7 +69,7 @@ const observations = () => rows().filter(row => row.type === "custom" && row.cus
 const terminals = () => new Set(observations().filter(row => row.data.task.state === "completed").map(row => row.data.task.id));
 const phase = value => writeFileSync(join(temp, "phase.json"), JSON.stringify({ phase: value, room, native, at: new Date().toISOString() }), { mode: 0o600 });
 try {
-	send("bond", `/devspec.remote --session ${room}`);
+	send("bond", `/orcoro.remote --session ${room}`);
 	await until(() => events.some(e => e.id === "bond" && e.success), "bond");
 	send("status", "/observer-probe-status");
 	await until(() => events.some(e => e.id === "status" && e.success), "metadata");
@@ -94,7 +94,7 @@ finally {
 	for (const n of [0, 1]) writeFileSync(join(temp, `job-${n}-release`), "cleanup");
 	writeFileSync(join(temp, "host-metadata.json"), JSON.stringify(events, null, 2), { mode: 0o600 });
 	if (child.exitCode === null && child.signalCode === null) {
-		send("stop", "/devspec.remote stop");
+		send("stop", "/orcoro.remote stop");
 		await until(() => events.some(e => e.id === "stop"), "disconnect", 15_000).catch(() => {});
 		child.stdin.end();
 		await Promise.race([new Promise(resolve => child.once("exit", resolve)), new Promise(resolve => setTimeout(resolve, 3000))]);

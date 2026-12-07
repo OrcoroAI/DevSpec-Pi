@@ -284,7 +284,7 @@ test("the product's contract version is not a compatibility gate; a non-version 
 });
 
 // Item 39c05c1f. From 2026-09-14 to 2026-10-06 every contract DevSpec served
-// carried a field inside a section this parser checked exactly, and /devspec.work
+// carried a field inside a section this parser checked exactly, and /orcoro.work
 // ran on five generic rules the whole time. A change inside one section must cost
 // at most that section.
 test("changes inside the commit-provenance section never take the contract down", async (t) => {

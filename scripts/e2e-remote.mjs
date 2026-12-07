@@ -24,7 +24,7 @@ const { unwrapMcpResult } = await import("../extensions/core/result.ts");
 
 const resolved = await resolveToken();
 if (!resolved) {
-	console.error("No DevSpec token — /devspec.login or DEVSPEC_MCP_TOKEN first.");
+	console.error("No DevSpec token — /orcoro.login or DEVSPEC_MCP_TOKEN first.");
 	process.exit(1);
 }
 const token = resolved.token;
@@ -79,7 +79,7 @@ function waitFor(pred, timeoutMs, what) {
 
 try {
 	// 3. Bond + attach.
-	send({ id: "remote", type: "prompt", message: `/devspec.remote --session ${sessionId}` });
+	send({ id: "remote", type: "prompt", message: `/orcoro.remote --session ${sessionId}` });
 	await waitFor((e) => e.type === "response" && e.id === "remote" && e.success === true, 30_000, "remote command ack");
 	await new Promise((r) => setTimeout(r, 4000)); // let register+attach settle
 	console.log("bonded + attached");
@@ -110,7 +110,7 @@ try {
 	console.log("transcript contains the posted answer ✔");
 
 	// 6. Stop the bond.
-	send({ id: "stop", type: "prompt", message: "/devspec.remote stop" });
+	send({ id: "stop", type: "prompt", message: "/orcoro.remote stop" });
 	await waitFor((e) => e.type === "response" && e.id === "stop", 15_000, "stop ack");
 	console.log("bond stopped");
 
