@@ -57,11 +57,11 @@ test("login, status and startup say plainly where the credential comes from", { 
     } as unknown as ExtensionAPI);
 
     await commands.get("orcoro.status")!("", ctx);
-    assert.match(notices.at(-1)!, /\(staging\): not signed in\. Run \/devspec\.login to sign in through your browser\./);
+    assert.match(notices.at(-1)!, /\(staging\): not signed in\. Run \/orcoro\.login to sign in through your browser\./);
     assert.doesNotMatch(notices.at(-1)!, /pasted token/i);
 
     await events.get("session_start")!({}, ctx);
-    assert.match(notices.at(-1)!, /Welcome to Orcoro \(staging\)! Run \/devspec\.login to sign in through your browser\./);
+    assert.match(notices.at(-1)!, /Welcome to Orcoro \(staging\)! Run \/orcoro\.login to sign in through your browser\./);
     assert.doesNotMatch(notices.at(-1)!, /pasted token/i);
 
     // Even when a legacy token file exists, signed-out notices welcome the user without mentioning pasted tokens.
@@ -69,10 +69,10 @@ test("login, status and startup say plainly where the credential comes from", { 
     await writeFile(authFilePath(), JSON.stringify({ token: "dvs_legacy" }), "utf8");
     assert.deepEqual(await loginState(), { kind: "none", legacyToken: true });
     await commands.get("orcoro.status")!("", ctx);
-    assert.match(notices.at(-1)!, /\(staging\): not signed in\. Run \/devspec\.login to sign in through your browser\./);
+    assert.match(notices.at(-1)!, /\(staging\): not signed in\. Run \/orcoro\.login to sign in through your browser\./);
     assert.doesNotMatch(notices.at(-1)!, /pasted token/i);
     await events.get("session_start")!({}, ctx);
-    assert.match(notices.at(-1)!, /Welcome to Orcoro \(staging\)! Run \/devspec\.login to sign in through your browser\./);
+    assert.match(notices.at(-1)!, /Welcome to Orcoro \(staging\)! Run \/orcoro\.login to sign in through your browser\./);
     assert.doesNotMatch(notices.at(-1)!, /pasted token/i);
 
     // A saved browser login is used, verified once, and its name remembered.
@@ -120,7 +120,7 @@ test("headless login points at browser sign-in from interactive Pi instead of wa
     } as unknown as ExtensionAPI);
     await commands.get("orcoro.login")!("", { hasUI: false, mode: "print", ui: { notify: (text: string) => notices.push(text), setStatus() {} } } as unknown as ExtensionContext);
     // Sign-in is browser approval only (04a1fe8f): no token is offered as a way in.
-    assert.match(notices.at(-1)!, /Orcoro sign-in happens in your browser from interactive Pi: run \/devspec\.login there/);
+    assert.match(notices.at(-1)!, /Orcoro sign-in happens in your browser from interactive Pi: run \/orcoro\.login there/);
     assert.doesNotMatch(notices.at(-1)!, /DEVSPEC_MCP_TOKEN|access token/);
   } finally {
     if (oldToken !== undefined) process.env.DEVSPEC_MCP_TOKEN = oldToken;

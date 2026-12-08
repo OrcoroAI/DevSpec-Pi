@@ -50,7 +50,7 @@ test("confirmed rejection stamps auth; owner_gone is never written for validatio
 	assert.match(remote, /stopPump\(ctx, "auth"\)/, "confirmed rejection must stamp the auth end reason");
 	assert.match(
 		remote,
-		/credentials rejected — bond ended\. \/devspec\.login to reconnect\./,
+		/credentials rejected — bond ended\. \/orcoro\.login to reconnect\./,
 		"login guidance appears only on the confirmed-rejection path",
 	);
 	assert.doesNotMatch(remote, /token rejected — bond ended/, "old misleading rejection text is gone");
@@ -59,7 +59,7 @@ test("confirmed rejection stamps auth; owner_gone is never written for validatio
 test("prolonged failure warns once with the manual action; recovery is reported once", () => {
 	assert.match(
 		remote,
-		/connection troubled — retrying automatically\. \/devspec\.remote reconnect to retry now\./,
+		/connection troubled — retrying automatically\. \/orcoro\.remote reconnect to retry now\./,
 		"degraded warning with the manual retry action",
 	);
 	assert.match(remote, /notifiedDegraded = true/, "degraded warning fires once per episode");

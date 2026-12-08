@@ -541,7 +541,7 @@ test("reviveRecoverableBond does not mark authFailed if the credential rotated w
 		"genuine credential rejection still stamps end_reason=auth",
 	);
 	assert.equal(
-		pi.notices.some((n) => /credentials rejected — bond ended\. \/devspec\.login to reconnect\./.test(n.message)),
+		pi.notices.some((n) => /credentials rejected — bond ended\. \/orcoro\.login to reconnect\./.test(n.message)),
 		true,
 		"genuine credential rejection notifies the user",
 	);

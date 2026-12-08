@@ -242,13 +242,26 @@ test("failed detached delivery rolls back the one-shot marker", async () => {
 	mkdirSync(join(cwd, ".devspec"));
 	writeFileSync(join(cwd, ".devspec", "project.json"), JSON.stringify({ project_id: PROJECT }));
 	const ctx = runtime("delivery-session", cwd);
+	let attemptedFailure = false;
+	const piWithAttempt = {
+		on: (event: string, handler: (...args: any[]) => unknown) => handlers.set(event, handler),
+		sendMessage() {
+			if (fail) {
+				attemptedFailure = true;
+				throw new Error("delivery failed");
+			}
+			delivered += 1;
+		},
+		registerCommand() {},
+	} as unknown as ExtensionAPI;
+	handlers.clear();
+	provenanceExtension(piWithAttempt);
 	assert.equal(handlers.get("tool_call")?.({ toolName: "edit", input: {} }, ctx), undefined);
-	await settleAsync();
+	assert.equal(await waitFor(() => attemptedFailure), true, "first delivery attempt ran");
 	assert.equal(delivered, 0);
 	fail = false;
 	assert.equal(handlers.get("tool_call")?.({ toolName: "edit", input: {} }, ctx), undefined);
-	await settleAsync();
-	assert.equal(delivered, 1, "failed send did not consume the session/project marker");
+	assert.equal(await waitFor(() => delivered === 1), true, "failed send did not consume the session/project marker");
 	rmSync(cwd, { recursive: true, force: true });
 });
 
