@@ -109,6 +109,7 @@ export default function (pi: ExtensionAPI, overrides: Partial<MemoryDeps> = {}) 
 	 * remembered — never a sign-in refusal, a server error or a timeout.
 	 */
 	const scopeMisses = new Map<string, Set<string>>();
+	let cachedLocalStyleBlock = "";
 
 	/** Which project this turn is for, from what is evident locally; null when nothing is. */
 	async function turnScope(ctx: ContextLike, bond: BondState | null, endpoint: string): Promise<RecallScope | null> {
@@ -197,6 +198,7 @@ export default function (pi: ExtensionAPI, overrides: Partial<MemoryDeps> = {}) 
 
 		// 1. Turn recall.
 		const turn = recallTurn(event as unknown as { messageType?: unknown; prompt?: unknown });
+		let styleInjected = false;
 		if (turn.recall) {
 			const answer = await within(
 				recall(turn.query, context, resolved.token, bond, deadlineAt).catch((err) => {
@@ -210,9 +212,22 @@ export default function (pi: ExtensionAPI, overrides: Partial<MemoryDeps> = {}) 
 				const current = await within(deps.resolveToken(), Math.max(100, deadlineAt - deps.now()));
 				const now = deps.getBond();
 				if (!current || scope !== reviewScope(context.sessionManager.getSessionId(), now?.projectId ?? context.cwd, current.token)) return undefined;
-				noteInjectedContext("recall", answer.block.length);
-				parts.push(answer.block);
-				dedupeKeys = answer.keys;
+				if (answer.hasStyleField) cachedLocalStyleBlock = answer.styleBlock ?? "";
+				if (answer.block) {
+					noteInjectedContext("recall", answer.block.length);
+					parts.push(answer.block);
+					dedupeKeys = answer.keys;
+				}
+				if (turn.source === "local" && answer.styleBlock) {
+					parts.push(answer.styleBlock);
+					styleInjected = true;
+				}
+			}
+		}
+		if (!styleInjected && !turn.recall && turn.reason === "below_min_chars" && cachedLocalStyleBlock) {
+			const rawPrompt = typeof (event as { prompt?: unknown })?.prompt === "string" ? (event as { prompt: string }).prompt : "";
+			if (!rawPrompt.includes("[DevSpec Remote Wake]") && !rawPrompt.includes("DevSpec Automation Run")) {
+				parts.push(cachedLocalStyleBlock);
 			}
 		}
 
