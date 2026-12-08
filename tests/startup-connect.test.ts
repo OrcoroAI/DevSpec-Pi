@@ -416,7 +416,7 @@ test("the sign-in check's \"offline?\" mark clears once a background attempt rea
 	const statuses: Array<string | undefined> = [];
 	const ctx = { hasUI: true, mode: "tui", ui: { setStatus: (_key: string, value: string | undefined) => statuses.push(value), notify: () => {} } };
 	await handlers.get("session_start")!({}, ctx);
-	await until(() => statuses.at(-1) === "DevSpec: offline?", 2_000, "the offline mark");
+	await until(() => statuses.at(-1) === "Orcoro: offline?", 2_000, "the offline mark");
 	listeners.get(DEVSPEC_REACHABLE_EVENT)!({});
 	assert.equal(statuses.at(-1), undefined);
 });
