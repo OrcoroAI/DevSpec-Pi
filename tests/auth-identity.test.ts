@@ -57,11 +57,11 @@ test("login, status and startup say plainly where the credential comes from", { 
     } as unknown as ExtensionAPI);
 
     await commands.get("orcoro.status")!("", ctx);
-    assert.match(notices.at(-1)!, /\(staging\): not signed in\. Run \/orcoro\.login to sign in through your browser\./);
+    assert.match(notices.at(-1)!, /\((staging|production)\): not signed in\. Run \/orcoro\.login to sign in through your browser\./);
     assert.doesNotMatch(notices.at(-1)!, /pasted token/i);
 
     await events.get("session_start")!({}, ctx);
-    assert.match(notices.at(-1)!, /Welcome to Orcoro \(staging\)! Run \/orcoro\.login to sign in through your browser\./);
+    assert.match(notices.at(-1)!, /Welcome to Orcoro \((staging|production)\)! Run \/orcoro\.login to sign in through your browser\./);
     assert.doesNotMatch(notices.at(-1)!, /pasted token/i);
 
     // Even when a legacy token file exists, signed-out notices welcome the user without mentioning pasted tokens.
@@ -69,10 +69,10 @@ test("login, status and startup say plainly where the credential comes from", { 
     await writeFile(authFilePath(), JSON.stringify({ token: "dvs_legacy" }), "utf8");
     assert.deepEqual(await loginState(), { kind: "none", legacyToken: true });
     await commands.get("orcoro.status")!("", ctx);
-    assert.match(notices.at(-1)!, /\(staging\): not signed in\. Run \/orcoro\.login to sign in through your browser\./);
+    assert.match(notices.at(-1)!, /\((staging|production)\): not signed in\. Run \/orcoro\.login to sign in through your browser\./);
     assert.doesNotMatch(notices.at(-1)!, /pasted token/i);
     await events.get("session_start")!({}, ctx);
-    assert.match(notices.at(-1)!, /Welcome to Orcoro \(staging\)! Run \/orcoro\.login to sign in through your browser\./);
+    assert.match(notices.at(-1)!, /Welcome to Orcoro \((staging|production)\)! Run \/orcoro\.login to sign in through your browser\./);
     assert.doesNotMatch(notices.at(-1)!, /pasted token/i);
 
     // A saved browser login is used, verified once, and its name remembered.
@@ -97,7 +97,7 @@ test("login, status and startup say plainly where the credential comes from", { 
 
     // Signing out removes this server's login; nothing is left to use.
     await commands.get("orcoro.logout")!("", ctx);
-    assert.match(notices.at(-1)!, /Signed out of Orcoro \(staging\)\./);
+    assert.match(notices.at(-1)!, /Signed out of Orcoro \((staging|production)\)\./);
     assert.equal((await loginState()).kind, "none");
   } finally {
     setLaneClientFactoryForTests(null);

@@ -1,4 +1,4 @@
-name: Publish @devspecai/pi-plugin to npm
+name: Publish @orcoro/pi-plugin to npm
 
 on:
   push:

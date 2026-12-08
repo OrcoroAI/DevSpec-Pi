@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0 - 2026-12-08
+
+- **Rebranded to Orcoro and moved to `@orcoro/pi-plugin`.** Updated the plugin UI, slash commands (`/orcoro.*`), OAuth endpoints (`orcoro.ai` / `orcorostaging.com`), and npm package name to `@orcoro/pi-plugin`.
+- Install with `pi install npm:@orcoro/pi-plugin` (or update from an earlier `@orcoro/pi-plugin` release with `pi update npm:@orcoro/pi-plugin`), then restart Pi.
+
 ## 0.15.21 - 2026-11-30
 
 - **Task scoping guidance and write-time oversized-task nudge (`size_check_ack`).** Pi's workflow instructions and built-in MCP tool catalog now align with DevSpec's parent-Brief-aware write-time oversized-task soft nudge (`core.keep-tasks-sized-for-one-pr`, `task_size_suggestion`, and one-use `size_check_ack` on `create_task` and `update_task`).
