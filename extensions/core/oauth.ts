@@ -130,7 +130,7 @@ export function clientIdFor(issuer: string): string {
 	const clientId = PI_CLIENT_IDS[issuer];
 	if (!clientId) {
 		throw new SignInError(
-			`This version of DevSpec for Pi does not know how to sign in to ${issuer}. Update with \`pi update npm:@devspecai/pi-plugin\`.`,
+			`This version of DevSpec for Pi does not know how to sign in to ${issuer}. Update with \`pi update npm:@orcoro/pi-plugin\`.`,
 		);
 	}
 	return clientId;

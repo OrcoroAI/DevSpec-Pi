@@ -2,7 +2,7 @@
 
 **Build on your team's best thinking.** [Orcoro](https://orcoro.ai) is where your team, your shared knowledge, and your coding agents build software together.
 
-Installing `@devspecai/pi-plugin` connects Pi directly to your Orcoro projects — giving your agent durable project memory, structured task execution, automatic commit provenance, and live remote control from your phone or browser.
+Installing `@orcoro/pi-plugin` connects Pi directly to your Orcoro projects — giving your agent durable project memory, structured task execution, automatic commit provenance, and live remote control from your phone or browser.
 
 ---
 
@@ -21,7 +21,7 @@ Installing `@devspecai/pi-plugin` connects Pi directly to your Orcoro projects �
 ### 1. Install the package
 
 ```bash
-pi install npm:@devspecai/pi-plugin
+pi install npm:@orcoro/pi-plugin
 ```
 
 ### 2. Sign in
@@ -81,7 +81,7 @@ The package also adds these slash commands and launch flags:
 To update the package to the latest release:
 
 ```bash
-pi update npm:@devspecai/pi-plugin
+pi update npm:@orcoro/pi-plugin
 ```
 
 Then run `/reload` (or `/orcoro.reload`) or restart `pi`.
