@@ -181,19 +181,24 @@ export interface TurnRecallAnswer {
 	block: string;
 	keys: string[];
 	cards: number;
+	styleBlock?: string;
+	hasStyleField?: boolean;
 }
 
 /** Read DevSpec's answer without interpreting a card: nothing to inject is null. */
 export function readTurnRecall(payload: unknown): TurnRecallAnswer | null {
 	if (!payload || typeof payload !== "object" || Array.isArray(payload)) return null;
-	const body = payload as { formatted_block?: unknown; seen_keys?: unknown; cards?: unknown };
+	const body = payload as { formatted_block?: unknown; seen_keys?: unknown; cards?: unknown; response_style?: unknown };
 	const block = typeof body.formatted_block === "string" ? body.formatted_block.trim() : "";
-	if (!block) return null;
+	const hasStyleField = Object.prototype.hasOwnProperty.call(body, "response_style");
+	const styleObj = body.response_style && typeof body.response_style === "object" ? (body.response_style as { formatted_block?: unknown }) : null;
+	const styleBlock = typeof styleObj?.formatted_block === "string" ? styleObj.formatted_block.trim() : "";
+	if (!block && !hasStyleField && !styleBlock) return null;
 	const cards = Array.isArray(body.cards) ? body.cards : [];
 	const fromServer = Array.isArray(body.seen_keys) ? body.seen_keys : cards.map((card) =>
 		card && typeof card === "object" ? (card as { dedupe_key?: unknown; seenKey?: unknown }).dedupe_key ?? (card as { seenKey?: unknown }).seenKey : null);
 	const keys = Array.from(new Set(fromServer.filter((key): key is string => typeof key === "string" && key.length > 0)));
-	return { block, keys, cards: cards.length };
+	return { block, keys, cards: cards.length, ...(hasStyleField ? { hasStyleField: true, styleBlock } : {}) };
 }
 
 /**
